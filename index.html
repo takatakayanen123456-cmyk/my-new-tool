@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>クイック固定費＆サブスク監査ツール｜登録不要・ブラウザ完結 | Quick Subscription &amp; Cost Audit</title>
+  <meta name="description" content="銀行口座連携・登録不要の無料サブスク管理＆固定費計算ツール。月額・年額・3年/5年累計、事業経費と個人支出の分離、解約節約額シミュレーション、CSV出力・.icsリマインダーに対応。Free subscription tracker no bank link with 100% local storage.">
+  <!-- Google AdSense Verification Script (Uncomment or activate when approved)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  -->
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --biz: #4f46e5;
+      --biz-bg: #eef2ff;
+      --personal: #0284c7;
+      --personal-bg: #f0f9ff;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Microsoft YaHei", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form controls */
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+    }
+
+    /* AdSense Slot (Strictly hidden before approval, no dummy banner) */
+    .ad-slot {
+      display: none;
+      width: 100%;
+      max-width: 100%;
+      margin: 16px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-slot.ad-active {
+      display: block;
+    }
+
+    /* Non-blocking Disclaimer Banner */
+    .disclaimer-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .title-group h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .privacy-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-select, .currency-select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      min-height: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn-success:hover {
+      background: #047857;
+    }
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff;
+    }
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 13px;
+      min-height: 34px;
+    }
+
+    /* Alert / Upcoming Renewals Box */
+    .renewal-alerts {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .renewal-alerts.has-alerts {
+      display: block;
+    }
+    .renewal-alerts h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #991b1b;
+    }
+    .alert-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px dashed #fca5a5;
+      font-size: 14px;
+    }
+    .alert-item:first-of-type {
+      border-top: none;
+    }
+    .alert-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .alert-badge.urgent {
+      background: #dc2626;
+      color: #fff;
+    }
+    .alert-badge.soon {
+      background: #f59e0b;
+      color: #fff;
+    }
+    .alert-badge.trial {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    /* KPI Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .kpi-card.savings {
+      background: var(--warning-bg);
+      border-color: #fde68a;
+    }
+    .kpi-card.savings .kpi-value {
+      color: #b45309;
+    }
+    .kpi-card.saved-done {
+      background: var(--success-bg);
+      border-color: #a7f3d0;
+    }
+    .kpi-card.saved-done .kpi-value {
+      color: #047857;
+    }
+    .kpi-card.split-biz {
+      border-left: 4px solid var(--biz);
+    }
+    .kpi-card.split-personal {
+      border-left: 4px solid var(--personal);
+    }
+
+    /* Unconverted Foreign Currency Notice */
+    .fx-warning {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #92400e;
+    }
+    .fx-warning.show {
+      display: block;
+    }
+
+    /* Toolbar */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Subscription Add / Edit Form */
+    .form-grid-minimal {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 1.2fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 768px) {
+      .form-grid-minimal {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-minimal .full-mobile {
+        grid-column: 1 / -1;
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      min-height: 42px;
+    }
+    .amount-group {
+      display: flex;
+      gap: 6px;
+    }
+    .amount-group input {
+      flex: 1;
+      min-width: 0;
+    }
+    .amount-group select {
+      width: 88px;
+      flex-shrink: 0;
+    }
+
+    /* Details Accordion */
+    details.more-options {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 8px 12px;
+    }
+    details.more-options summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+      padding: 4px 0;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    /* Subscription List Table / Cards */
+    .list-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .sub-row.status-cancel_soon {
+      border-left: 5px solid var(--warning);
+      background: #fffdf5;
+    }
+    .sub-row.status-paused {
+      border-left: 5px solid #94a3b8;
+      opacity: 0.78;
+    }
+    .sub-row.status-canceled {
+      border-left: 5px solid var(--success);
+      background: #f8fffa;
+      opacity: 0.85;
+    }
+    .sub-row.is-urgent {
+      border-color: #fca5a5;
+      box-shadow: 0 0 0 1px #fecaca;
+    }
+    .sub-row-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sub-title-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 180px;
+      flex: 1;
+    }
+    .sub-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-biz { background: var(--biz-bg); color: var(--biz); }
+    .badge-personal { background: var(--personal-bg); color: var(--personal); }
+    .badge-cat { background: #f1f5f9; color: #334155; }
+    .badge-cycle { background: #e0e7ff; color: #3730a3; }
+    .badge-urgent { background: #fee2e2; color: #b91c1c; }
+    .badge-soon { background: #fef3c7; color: #92400e; }
+    .badge-trial { background: #ede9fe; color: #5b21b6; }
+
+    .sub-costs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .cost-block strong {
+      display: block;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .cost-block span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-select-inline {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      min-height: 34px;
+    }
+
+    details.row-details {
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+    details.row-details summary {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .row-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    /* Pure CSS Bar Chart */
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chart-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chart-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .chart-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Export & Share Panel */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Disclaimer Box */
+    .disclaimer-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 12px;
+    }
+
+    /* Undo Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      max-width: 92vw;
+      font-size: 14px;
+    }
+    .toast.show {
+      display: flex;
+    }
+    .toast button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* SEO Article & FAQ */
+    .seo-article {
+      line-height: 1.75;
+      color: #334155;
+    }
+    .seo-article h2 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 20px;
+    }
+    .seo-article h3 {
+      font-size: 1.02rem;
+      color: #1e293b;
+      margin-top: 14px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .faq-item p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .bookmark-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 20px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      background: #fff;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* Print-Only Sign-off Header & Footer */
+    .print-only {
+      display: none;
+    }
+
+    /* A4 Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 12px;
+      }
+      .ad-slot,
+      .disclaimer-bar,
+      .header-controls,
+      .add-form-card,
+      .toolbar-actions,
+      .sort-group,
+      .sub-actions,
+      .export-bar,
+      .seo-article,
+      .bookmark-hint,
+      .toast,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .app-header, .kpi-card, .sub-row {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-sign-box {
+        margin-top: 24px;
+        padding: 12px;
+        border: 1px solid #000;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        font-size: 12px;
+      }
+      details.row-details {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-blocking Disclaimer Banner -->
+  <div class="disclaimer-bar" data-i18n="top_disclaimer">
+    本ツールは参考試算用です。税務・会計・契約の最終判断は専門家または各サービス規約をご確認ください。入力データはブラウザ内にのみ保存されます。
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1 data-i18n="app_title">クイック固定費＆サブスク監査ツール｜登録不要・ブラウザ完結</h1>
+          <div class="privacy-badge">
+            <span class="privacy-dot" aria-hidden="true"></span>
+            <span data-i18n="privacy_badge">100% Local Processing — 入力データはブラウザ内完結・外部送信ゼロ</span>
+          </div>
+        </div>
+        <div class="header-controls">
+          <select id="baseCurrencySelect" class="currency-select" aria-label="Base Currency">
+            <option value="JPY">JPY (¥)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD ($)</option>
+            <option value="AUD">AUD ($)</option>
+          </select>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="auto">AUTO</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+          <button type="button" id="shareHeaderBtn" class="btn btn-sm" data-i18n="btn_share">共有</button>
+        </div>
+      </div>
+      <div class="print-only" id="printMeta" style="margin-top:8px;font-size:12px;"></div>
+    </header>
+
+    <!-- AdSense Top Slot (Hidden until approved) -->
+    <div class="ad-slot" id="ad-slot-top"></div>
+
+    <main>
+      <!-- Renewal & Trial Alert Banner -->
+      <section id="renewalAlerts" class="renewal-alerts" aria-live="polite">
+        <h2 data-i18n="alert_heading">⚠️ 更新日・自動課金・トライアル終了アラート</h2>
+        <div id="renewalAlertsList"></div>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section class="summary-grid" aria-label="Summary">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_monthly">月額換算（利用中・定期）</div>
+          <div class="kpi-value" id="kpiMonthly">0</div>
+          <div class="kpi-sub" id="kpiOneTimeSub">単発支出: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_annual">年額換算（利用中・定期）</div>
+          <div class="kpi-value" id="kpiAnnual">0</div>
+          <div class="kpi-sub" id="kpiActiveCount">利用中: 0件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_3y_5y">3年 / 5年 累計コスト</div>
+          <div class="kpi-value" id="kpi5Y">0</div>
+          <div class="kpi-sub" id="kpi3YSub">3年累計: 0</div>
+        </div>
+        <div class="kpi-card savings">
+          <div class="kpi-label" data-i18n="kpi_cancel_impact">解約候補の節約インパクト（年間）</div>
+          <div class="kpi-value" id="kpiCancelAnnual">0</div>
+          <div class="kpi-sub" id="kpiCancel5Y">5年節約見込: 0</div>
+        </div>
+        <div class="kpi-card saved-done">
+          <div class="kpi-label" data-i18n="kpi_saved_year">確定した年間削減額（解約済み）</div>
+          <div class="kpi-value" id="kpiSavedYear">0</div>
+          <div class="kpi-sub" id="kpiCanceledCount">解約済み: 0件</div>
+        </div>
+        <div class="kpi-card split-biz">
+          <div class="kpi-label" data-i18n="kpi_biz">事業経費の合計（月額 / 年額）</div>
+          <div class="kpi-value" id="kpiBizAnnual">0</div>
+          <div class="kpi-sub" id="kpiBizMonthly">月額: 0</div>
+        </div>
+        <div class="kpi-card split-personal">
+          <div class="kpi-label" data-i18n="kpi_personal">個人支出の合計（月額 / 年額）</div>
+          <div class="kpi-value" id="kpiPersonalAnnual">0</div>
+          <div class="kpi-sub" id="kpiPersonalMonthly">月額: 0</div>
+        </div>
+      </section>
+
+      <!-- Foreign Currency Subtotal / Missing Rate Notice -->
+      <div id="fxWarning" class="fx-warning"></div>
+
+      <!-- Add / Edit Form Card -->
+      <section class="card add-form-card">
+        <div class="card-header">
+          <h2 id="formTitle" data-i18n="form_title">＋ サブスク・固定費を追加</h2>
+          <div class="toolbar-actions">
+            <button type="button" id="loadSampleBtn" class="btn btn-sm" data-i18n="btn_load_sample">サンプル3件を試す</button>
+            <button type="button" id="clearAllBtn" class="btn btn-sm btn-danger-outline" data-i18n="btn_clear_all">全データ消去</button>
+          </div>
+        </div>
+
+        <form id="subForm" autocomplete="off">
+          <input type="hidden" id="editId" value="">
+          <!-- Minimal Default Fields -->
+          <div class="form-grid-minimal">
+            <div class="field full-mobile">
+              <label for="subName" data-i18n="label_name">サービス名</label>
+              <input type="text" id="subName" required data-i18n-placeholder="ph_name" placeholder="例: Adobe CC / Netflix / AWS">
+            </div>
+            <div class="field">
+              <label for="subAmount" data-i18n="label_amount">金額・通貨</label>
+              <div class="amount-group">
+                <input type="number" id="subAmount" step="any" min="0" value="0" required class="num-input">
+                <select id="subCurrency" aria-label="Item Currency">
+                  <option value="JPY">JPY</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="CAD">CAD</option>
+                  <option value="AUD">AUD</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="subCycle" data-i18n="label_cycle">支払周期</label>
+              <select id="subCycle">
+                <option value="monthly" data-i18n="cycle_monthly">月額</option>
+                <option value="yearly" data-i18n="cycle_yearly">年額</option>
+                <option value="quarterly" data-i18n="cycle_quarterly">四半期 (3ヶ月)</option>
+                <option value="weekly" data-i18n="cycle_weekly">週額</option>
+                <option value="biennial" data-i18n="cycle_biennial">隔年 (2年)</option>
+                <option value="onetime" data-i18n="cycle_onetime">単発 (One-time)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subStatus" data-i18n="label_status">ステータス</label>
+              <select id="subStatus">
+                <option value="active" data-i18n="status_active">利用中 (Active)</option>
+                <option value="cancel_soon" data-i18n="status_cancel_soon">解約候補 (Cancel Soon)</option>
+                <option value="paused" data-i18n="status_paused">一時停止 (Paused)</option>
+                <option value="canceled" data-i18n="status_canceled">解約済み (Canceled)</option>
+              </select>
+            </div>
+            <div class="field full-mobile">
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;" data-i18n="btn_add">リストに追加</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Details / More Options -->
+          <details class="more-options" id="formMoreDetails">
+            <summary data-i18n="details_summary">▼ 詳細オプション（事業/個人・カテゴリ・支払元・税メモ・次回更新日・外貨レート）</summary>
+            <div class="options-grid">
+              <div class="field">
+                <label for="subType" data-i18n="label_type">区分（事業 / 個人）</label>
+                <select id="subType">
+                  <option value="personal" data-i18n="type_personal">個人用 (Personal)</option>
+                  <option value="business" data-i18n="type_business">事業経費 (Business / Tax)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subCategory" data-i18n="label_category">カテゴリ</label>
+                <select id="subCategory">
+                  <option value="SaaS" data-i18n="cat_saas">SaaS / 仕事ツール</option>
+                  <option value="AI" data-i18n="cat_ai">AI / 開発</option>
+                  <option value="Entertainment" data-i18n="cat_ent">エンタメ / 動画</option>
+                  <option value="Cloud" data-i18n="cat_cloud">サーバー / クラウド</option>
+                  <option value="Utilities" data-i18n="cat_util">通信 / 光熱費</option>
+                  <option value="Other" data-i18n="cat_other">その他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subPayment" data-i18n="label_payment">支払元</label>
+                <input type="text" id="subPayment" list="paymentPresets" data-i18n-placeholder="ph_payment" placeholder="Visa / PayPal / App Store">
+                <datalist id="paymentPresets">
+                  <option value="Visa"></option>
+                  <option value="Mastercard"></option>
+                  <option value="Business Card"></option>
+                  <option value="PayPal"></option>
+                  <option value="App Store"></option>
+                  <option value="Google Play"></option>
+                  <option value="Bank Transfer"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="subTaxNote" data-i18n="label_tax_note">税区分 / メモ</label>
+                <input type="text" id="subTaxNote" data-i18n-placeholder="ph_tax_note" placeholder="例: VAT 20% / インボイス有 / 課税仕入">
+              </div>
+              <div class="field">
+                <label for="subNextDate" data-i18n="label_next_date">次回更新日</label>
+                <input type="date" id="subNextDate">
+              </div>
+              <div class="field">
+                <label for="subFxRate" data-i18n="label_fx_rate">手動レート (1 外貨 = 表示通貨)</label>
+                <input type="number" id="subFxRate" step="any" min="0" value="0" class="num-input" data-i18n-placeholder="ph_fx_rate" placeholder="例: 150 (未入力=通貨別表示)">
+              </div>
+              <div class="field">
+                <label data-i18n="label_auto_renew">自動更新 (Auto-renew)</label>
+                <div class="toggle-row">
+                  <input type="checkbox" id="subAutoRenew" checked>
+                  <span data-i18n="auto_renew_on">ON（自動課金）</span>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div style="margin-top:8px;display:none;" id="cancelEditWrap">
+            <button type="button" id="cancelEditBtn" class="btn btn-sm" data-i18n="btn_cancel_edit">編集をキャンセル</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Subscription List Card -->
+      <section class="card">
+        <div class="list-header-bar">
+          <h2 id="listTitle" data-i18n="list_heading">登録済みサブスク・固定費一覧</h2>
+          <div class="sort-group">
+            <span style="font-size:12px;color:var(--muted);" data-i18n="sort_label">並べ替え:</span>
+            <button type="button" class="btn btn-sm" id="sortAmountBtn" data-i18n="sort_amount">金額が高い順</button>
+            <button type="button" class="btn btn-sm" id="sortDateBtn" data-i18n="sort_date">更新日が近い順</button>
+          </div>
+        </div>
+        <div id="subList" class="sub-list"></div>
+      </section>
+
+      <!-- Pure CSS Category Breakdown Bar Chart -->
+      <section class="card">
+        <div class="card-header">
+          <h2 data-i18n="chart_heading">カテゴリ別コスト構成比（月額換算・利用中）</h2>
+        </div>
+        <div id="categoryChart" class="chart-list"></div>
+      </section>
+
+      <!-- Export, Backup, Print & Share -->
+      <section class="card no-print">
+        <div class="card-header">
+          <h2 data-i18n="export_heading">出力・バックアップ・印刷・結果共有</h2>
+        </div>
+        <div class="export-bar">
+          <button type="button" id="exportCsvBtn" class="btn btn-success btn-sm" data-i18n="btn_csv">CSV出力 (BOM付UTF-8)</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-sm" data-i18n="btn_export_json">Export Backup (JSON)</button>
+          <button type="button" id="importJsonBtn" class="btn btn-sm" data-i18n="btn_import_json">JSONインポート</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
+          <button type="button" id="printBtn" class="btn btn-sm" data-i18n="btn_print">A4印刷 / PDF保存</button>
+          <button type="button" id="copyResultBtn" class="btn btn-sm" data-i18n="btn_copy_result">結果をコピー</button>
+          <button type="button" id="shareResultBtn" class="btn btn-primary btn-sm" data-i18n="btn_share_result">同僚・知人に紹介</button>
+        </div>
+        <div class="disclaimer-box" data-i18n="result_disclaimer">
+          【免責事項】表示される金額・換算値・節約額はユーザー入力に基づく概算シミュレーションです。実際の請求額（為替手数料・消費税・VAT等）は各決済サービスまたは明細にてご確認ください。
+        </div>
+      </section>
+
+      <!-- Print-Only Sign-off Box -->
+      <div class="print-only print-sign-box">
+        <div>
+          <strong data-i18n="print_checked_date">確認日 / Audit Date:</strong> ____________________
+        </div>
+        <div>
+          <strong data-i18n="print_signature">確認者署名 / Signature:</strong> ____________________
+        </div>
+      </div>
+
+      <!-- AdSense Middle Slot (Hidden until approved) -->
+      <div class="ad-slot" id="ad-slot-mid"></div>
+
+      <!-- SEO Rich Content & FAQ Section -->
+      <article class="card seo-article">
+        <h2 data-i18n="seo_h2_about">登録不要・口座連携なしのサブスク管理＆固定費計算ツールとは？</h2>
+        <p data-i18n="seo_p_about">
+          本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いて0秒で使える無料の<strong>サブスク 管理 無料 登録不要 ブラウザ</strong>完結型アプリ（<em>free subscription tracker no bank link</em>）です。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる<strong>固定費 一覧 計算 オフライン</strong>環境をLocalStorageで実現しています。
+        </p>
+
+        <h3 data-i18n="seo_h3_logic">計算ロジック・5年節約シミュレーターの仕組み</h3>
+        <p data-i18n="seo_p_logic">
+          登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算する<strong>サブスク 年額 計算 節約 シミュレーター</strong>（<em>recurring cost calculator annual savings</em> / <em>cancel subscription savings calculator 5 year</em>）を搭載。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けた<strong>SaaS 費用 管理 シンプル ツール</strong>（<em>saas spend calculator small business free</em>）としても活躍します。
+        </p>
+
+        <h3 data-i18n="seo_h3_privacy">完全ローカル処理＆CSV・カレンダー連携</h3>
+        <p data-i18n="seo_p_privacy">
+          プライバシーを最優先するユーザー向けの<strong>private subscription audit tool local storage</strong>として設計されており、入力データは開発者サーバーへ送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めた<strong>サブスク 棚卸し CSV 出力</strong>（BOM付きUTF-8でExcel文字化け防止）もワンタップで行えます。
+        </p>
+
+        <h2 data-i18n="faq_heading">よくある質問（FAQ）</h2>
+        <details class="faq-item">
+          <summary data-i18n="faq_q1">本当に無料・登録不要で使えますか？データはどこに保存されますか？</summary>
+          <p data-i18n="faq_a1">はい、完全無料でログイン不要です。入力したデータはすべてお使いのブラウザのLocalStorageに自動保存され、外部サーバーへは送信されません。</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq_q2">外貨（USDやEURなど）のサブスクはどう計算されますか？</summary>
+          <p data-i18n="faq_a2">詳細オプションの「手動レート」を入力すると表示通貨へ換算して合算します。未入力の場合は誤計算を防ぐため、通貨別の小計として上部に表示されます。</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq_q3">スマホの買い替えや別PCへデータを移行できますか？</summary>
+          <p data-i18n="faq_a3">「Export Backup (JSON)」でファイルを保存し、移行先で「JSONインポート」を選択すれば、「上書き（Replace）」または「追加（Merge）」で安全に移行できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq_q4">無料トライアルや自動更新の解約忘れを防ぐ機能はありますか？</summary>
+          <p data-i18n="faq_a4">次回更新日と自動更新ON/OFFを登録すると、7日以内・30日以内の項目をリスト上部で強調表示します。さらに各行の「カレンダー追加（.ics）」ボタンで更新3日前のリマインダーをApple/Google/Outlookカレンダーに保存できます。</p>
+        </details>
+      </article>
+
+      <div class="bookmark-hint" data-i18n="bookmark_hint">
+        💡 ブラウザのブックマーク（Ctrl+D / ホーム画面に追加）に保存して、毎月の固定費・サブスク棚卸しにご活用ください。
+      </div>
+    </main>
+</div> <!-- /.container -->
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-links">
+      <a href="./privacy" data-i18n="privacy_link">プライバシーポリシー</a>
+      <span aria-hidden="true">|</span>
+      <a href="mailto:kasimayu@orion.ocn.ne.jp">kasimayu@orion.ocn.ne.jp</a>
+    </div>
+    <p style="margin:0;font-size:12px;" data-i18n="footer_disclaimer">
+      &copy; 2026 クイック固定費＆サブスク監査ツール / Quick Subscription &amp; Cost Audit — 本ツールは概算計算ツールです。利用に伴う損害等について開発者は一切の責任を負いません。
+    </p>
+  </footer>
+
+  <!-- Undo Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="toastUndoBtn" style="display:none;" data-i18n="btn_undo">元に戻す</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'quick_sub_audit_v21_data';
+      const SETTINGS_KEY = 'quick_sub_audit_v21_settings';
+      const AD_COOLDOWN_MS = 30000;
+      let lastAdHookTime = 0;
+
+      // Placeholder hook for future AdMob / Interstitial migration (Web AdSense ignores this)
+      function triggerExportAdHook(actionName) {
+        const now = Date.now();
+        if (now - lastAdHookTime < AD_COOLDOWN_MS) return;
+        lastAdHookTime = now;
+        // [FUTURE ADMOB HOOK]: window.AndroidBridge?.showInterstitial(actionName);
+        void actionName;
+      }
+
+      const translations = {
+        ja: {
+          top_disclaimer: '本ツールは参考試算用です。税務・会計・契約の最終判断は専門家または各サービス規約をご確認ください。入力データはブラウザ内にのみ保存されます。',
+          app_title: 'クイック固定費＆サブスク監査ツール｜登録不要・ブラウザ完結',
+          privacy_badge: '100% Local Processing — 入力データはブラウザ内完結・外部送信ゼロ',
+          btn_share: '共有',
+          alert_heading: '⚠️ 更新日・自動課金・トライアル終了アラート',
+          kpi_monthly: '月額換算（利用中・定期）',
+          kpi_annual: '年額換算（利用中・定期）',
+          kpi_3y_5y: '3年 / 5年 累計コスト',
+          kpi_cancel_impact: '解約候補の節約インパクト（年間）',
+          kpi_saved_year: '確定した年間削減額（解約済み）',
+          kpi_biz: '事業経費の合計（月額 / 年額）',
+          kpi_personal: '個人支出の合計（月額 / 年額）',
+          form_title: '＋ サブスク・固定費を追加',
+          form_title_edit: '✎ 項目を編集',
+          btn_load_sample: 'サンプル3件を試す',
+          btn_clear_all: '全データ消去',
+          label_name: 'サービス名',
+          ph_name: '例: Adobe CC / Netflix / AWS',
+          label_amount: '金額・通貨',
+          label_cycle: '支払周期',
+          cycle_monthly: '月額',
+          cycle_yearly: '年額',
+          cycle_quarterly: '四半期 (3ヶ月)',
+          cycle_weekly: '週額',
+          cycle_biennial: '隔年 (2年)',
+          cycle_onetime: '単発 (One-time)',
+          label_status: 'ステータス',
+          status_active: '利用中 (Active)',
+          status_cancel_soon: '解約候補 (Cancel Soon)',
+          status_paused: '一時停止 (Paused)',
+          status_canceled: '解約済み (Canceled)',
+          btn_add: 'リストに追加',
+          btn_update: '変更を保存',
+          btn_cancel_edit: '編集をキャンセル',
+          details_summary: '▼ 詳細オプション（事業/個人・カテゴリ・支払元・税メモ・次回更新日・外貨レート）',
+          label_type: '区分（事業 / 個人）',
+          type_personal: '個人用 (Personal)',
+          type_business: '事業経費 (Business / Tax)',
+          label_category: 'カテゴリ',
+          cat_saas: 'SaaS / 仕事ツール',
+          cat_ai: 'AI / 開発',
+          cat_ent: 'エンタメ / 動画',
+          cat_cloud: 'サーバー / クラウド',
+          cat_util: '通信 / 光熱費',
+          cat_other: 'その他',
+          label_payment: '支払元',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: '税区分 / メモ',
+          ph_tax_note: '例: VAT 20% / インボイス有 / 課税仕入',
+          label_next_date: '次回更新日',
+          label_fx_rate: '手動レート (1 外貨 = 表示通貨)',
+          ph_fx_rate: '例: 150 (未入力=通貨別表示)',
+          label_auto_renew: '自動更新 (Auto-renew)',
+          auto_renew_on: 'ON（自動課金）',
+          list_heading: '登録済みサブスク・固定費一覧',
+          sort_label: '並べ替え:',
+          sort_amount: '金額が高い順',
+          sort_date: '更新日が近い順',
+          chart_heading: 'カテゴリ別コスト構成比（月額換算・利用中）',
+          export_heading: '出力・バックアップ・印刷・結果共有',
+          btn_csv: 'CSV出力 (BOM付UTF-8)',
+          btn_export_json: 'Export Backup (JSON)',
+          btn_import_json: 'JSONインポート',
+          btn_print: 'A4印刷 / PDF保存',
+          btn_copy_result: '結果をコピー',
+          btn_share_result: '同僚・知人に紹介',
+          result_disclaimer: '【免責事項】表示される金額・換算値・節約額はユーザー入力に基づく概算シミュレーションです。実際の請求額（為替手数料・消費税・VAT等）は各決済サービスまたは明細にてご確認ください。',
+          print_checked_date: '確認日 / Audit Date:',
+          print_signature: '確認者署名 / Signature:',
+          seo_h2_about: '登録不要・口座連携なしのサブスク管理＆固定費計算ツールとは？',
+          seo_p_about: '本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いて0秒で使える無料の<strong>サブスク 管理 無料 登録不要 ブラウザ</strong>完結型アプリ（<em>free subscription tracker no bank link</em>）です。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる<strong>固定費 一覧 計算 オフライン</strong>環境をLocalStorageで実現しています。',
+          seo_h3_logic: '計算ロジック・5年節約シミュレーターの仕組み',
+          seo_p_logic: '登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算する<strong>サブスク 年額 計算 節約 シミュレーター</strong>（<em>recurring cost calculator annual savings</em> / <em>cancel subscription savings calculator 5 year</em>）を搭載。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けた<strong>SaaS 費用 管理 シンプル ツール</strong>（<em>saas spend calculator small business free</em>）としても活躍します。',
+          seo_h3_privacy: '完全ローカル処理＆CSV・カレンダー連携',
+          seo_p_privacy: 'プライバシーを最優先するユーザー向けの<strong>private subscription audit tool local storage</strong>として設計されており、入力データは開発者サーバーへ送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めた<strong>サブスク 棚卸し CSV 出力</strong>（BOM付きUTF-8でExcel文字化け防止）もワンタップで行えます。',
+          faq_heading: 'よくある質問（FAQ）',
+          faq_q1: '本当に無料・登録不要で使えますか？データはどこに保存されますか？',
+          faq_a1: 'はい、完全無料でログイン不要です。入力したデータはすべてお使いのブラウザのLocalStorageに自動保存され、外部サーバーへは送信されません。',
+          faq_q2: '外貨（USDやEURなど）のサブスクはどう計算されますか？',
+          faq_a2: '詳細オプションの「手動レート」を入力すると表示通貨へ換算して合算します。未入力の場合は誤計算を防ぐため、通貨別の小計として上部に表示されます。',
+          faq_q3: 'スマホの買い替えや別PCへデータを移行できますか？',
+          faq_a3: '「Export Backup (JSON)」でファイルを保存し、移行先で「JSONインポート」を選択すれば、「上書き（Replace）」または「追加（Merge）」で安全に移行できます。',
+          faq_q4: '無料トライアルや自動更新の解約忘れを防ぐ機能はありますか？',
+          faq_a4: '次回更新日と自動更新ON/OFFを登録すると、7日以内・30日以内の項目をリスト上部で強調表示します。さらに各行の「カレンダー追加（.ics）」ボタンで更新3日前のリマインダーをApple/Google/Outlookカレンダーに保存できます。',
+          bookmark_hint: '💡 ブラウザのブックマーク（Ctrl+D / ホーム画面に追加）に保存して、毎月の固定費・サブスク棚卸しにご活用ください。',
+          privacy_link: 'プライバシーポリシー',
+          footer_disclaimer: '© 2026 クイック固定費＆サブスク監査ツール / Quick Subscription & Cost Audit — 本ツールは概算計算ツールです。利用に伴う損害等について開発者は一切の責任を負いません。',
+          btn_undo: '元に戻す',
+          empty_list: 'まだ登録がありません。「＋ サブスク・固定費を追加」または「サンプル3件を試す」から開始できます。',
+          empty_chart: '利用中の定期コストを登録するとカテゴリ別グラフが表示されます。',
+          lbl_monthly_short: '月額',
+          lbl_yearly_short: '年額',
+          lbl_onetime_short: '単発支出',
+          lbl_active_count: '利用中',
+          lbl_canceled_count: '解約済み',
+          lbl_3y_cum: '3年累計',
+          lbl_5y_save: '5年節約見込',
+          lbl_items: '件',
+          btn_edit: '編集',
+          btn_del: '削除',
+          btn_ics: '.ics',
+          row_more: '詳細・支払元・税メモ',
+          confirm_clear: 'すべての登録データを消去しますか？（直後にUndoで戻せます）',
+          confirm_import_mode: 'JSONインポート方法を選択してください:\nOK = 現在のリストに追加 (Merge)\nキャンセル = 上書き (Replace)',
+          msg_cleared: '全データを消去しました。',
+          msg_deleted: '項目を削除しました。',
+          msg_copied: '結果をクリップボードにコピーしました！',
+          msg_shared: '共有リンクをコピーしました！',
+          msg_sample_loaded: 'サンプル3件を読み込みました。',
+          msg_imported: 'JSONバックアップを読み込みました。',
+          msg_invalid_json: '無効なJSONファイルです。',
+          fx_warn_prefix: '※手動レート未入力の外貨項目は合算から除外し、通貨別小計として表示しています：',
+          badge_due_7: '7日以内に自動課金',
+          badge_due_30: '30日以内に更新',
+          badge_trial: 'トライアル終了間近'
+        },
+        en: {
+          top_disclaimer: 'For estimation purposes only. Please verify final tax, accounting, and contract details with a professional or service provider. All entered data stays in your browser.',
+          app_title: 'Quick Subscription & Cost Audit | Free Subscription Tracker No Bank Link',
+          privacy_badge: '100% Local Processing — Your data never leaves your browser',
+          btn_share: 'Share',
+          alert_heading: '⚠️ Upcoming Renewals, Auto-Charges & Trial Alerts',
+          kpi_monthly: 'Monthly Recurring (Active)',
+          kpi_annual: 'Annual Recurring (Active)',
+          kpi_3y_5y: '3-Year / 5-Year Cumulative',
+          kpi_cancel_impact: 'Cancel Soon Savings (Annual)',
+          kpi_saved_year: 'Saved This Year (Canceled)',
+          kpi_biz: 'Business Expenses (Mo / Yr)',
+          kpi_personal: 'Personal Spend (Mo / Yr)',
+          form_title: '＋ Add Subscription / Fixed Cost',
+          form_title_edit: '✎ Edit Item',
+          btn_load_sample: 'Load Sample Data',
+          btn_clear_all: 'Clear All Data',
+          label_name: 'Service Name',
+          ph_name: 'e.g. Adobe CC / Netflix / AWS',
+          label_amount: 'Amount & Currency',
+          label_cycle: 'Billing Cycle',
+          cycle_monthly: 'Monthly',
+          cycle_yearly: 'Yearly',
+          cycle_quarterly: 'Quarterly (3 mo)',
+          cycle_weekly: 'Weekly',
+          cycle_biennial: 'Biennial (2 yr)',
+          cycle_onetime: 'One-time / Lifetime',
+          label_status: 'Status',
+          status_active: 'Active',
+          status_cancel_soon: 'Cancel Soon',
+          status_paused: 'Paused',
+          status_canceled: 'Canceled',
+          btn_add: 'Add to List',
+          btn_update: 'Save Changes',
+          btn_cancel_edit: 'Cancel Edit',
+          details_summary: '▼ More Options (Business/Personal, Category, Payment Method, Tax Note, Next Renewal, FX Rate)',
+          label_type: 'Type (Business / Personal)',
+          type_personal: 'Personal',
+          type_business: 'Business / Tax Deductible',
+          label_category: 'Category',
+          cat_saas: 'SaaS / Productivity',
+          cat_ai: 'AI / Dev Tools',
+          cat_ent: 'Entertainment / Streaming',
+          cat_cloud: 'Hosting / Cloud',
+          cat_util: 'Utilities / Telecom',
+          cat_other: 'Other',
+          label_payment: 'Payment Method',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: 'Tax / Note',
+          ph_tax_note: 'e.g. VAT 20% / GST / Tax ID',
+          label_next_date: 'Next Renewal Date',
+          label_fx_rate: 'Manual Rate (1 Foreign = Base)',
+          ph_fx_rate: 'e.g. 1.08 (blank = subtotal)',
+          label_auto_renew: 'Auto-renew',
+          auto_renew_on: 'ON (Auto-charge)',
+          list_heading: 'Subscriptions & Fixed Costs List',
+          sort_label: 'Sort:',
+          sort_amount: 'High to Low',
+          sort_date: 'Next Renewal',
+          chart_heading: 'Category Breakdown (Monthly Active)',
+          export_heading: 'Export, Backup, Print & Share',
+          btn_csv: 'Export CSV (UTF-8 BOM)',
+          btn_export_json: 'Export Backup (JSON)',
+          btn_import_json: 'Import JSON',
+          btn_print: 'A4 Print / Save PDF',
+          btn_copy_result: 'Copy Summary',
+          btn_share_result: 'Share Tool',
+          result_disclaimer: '[Disclaimer] All totals, FX conversions, and savings projections are estimates based on your inputs. Confirm actual charges, taxes (VAT/GST/Sales Tax), and fees on your billing statements.',
+          print_checked_date: 'Audit Date:',
+          print_signature: 'Signature:',
+          seo_h2_about: 'Why Use a Free Subscription Tracker With No Bank Link?',
+          seo_p_about: 'This is a lightweight <strong>free subscription tracker no bank link</strong> and <strong>private subscription audit tool local storage</strong> utility designed for individuals, freelancers, and small businesses. Start auditing your recurring expenses in 0 seconds with zero login, zero cloud syncing, and complete offline privacy.',
+          seo_h3_logic: 'Recurring Cost Calculator & 5-Year Savings Simulator',
+          seo_p_logic: 'Built as a practical <strong>recurring cost calculator annual savings</strong> and <strong>cancel subscription savings calculator 5 year</strong> engine, it automatically converts weekly, monthly, quarterly, yearly, and biennial plans into monthly, annual, 3-year, and 5-year totals. One-time/lifetime purchases are kept separate from recurring burn rate, while Business and Personal flags make it an ideal <strong>saas spend calculator small business free</strong>.',
+          seo_h3_privacy: '100% Local Processing, CSV Export & .ics Reminders',
+          seo_p_privacy: 'All inputs remain strictly inside your browser LocalStorage. Track upcoming renewals and auto-renew trials, download zero-API 3-day-advance calendar reminders (.ics) for Apple/Google/Outlook, and export clean UTF-8 CSV files with tax notes and payment methods.',
+          faq_heading: 'Frequently Asked Questions (FAQ)',
+          faq_q1: 'Is this tool really free with no account required?',
+          faq_a1: 'Yes, it is completely free with no sign-up. Everything you enter is saved automatically in your browser LocalStorage and never sent to any external server.',
+          faq_q2: 'How are foreign currency subscriptions handled?',
+          faq_a2: 'Enter a manual exchange rate in More Options to convert into your Base Currency. If left blank, foreign items are displayed as separate currency subtotals to prevent inaccurate math.',
+          faq_q3: 'Can I move my data to another computer or phone?',
+          faq_a3: 'Use Export Backup (JSON) to download your list, then click Import JSON on the new device and choose either Replace or Merge.',
+          faq_q4: 'How do I avoid forgetting free trials or auto-renewals?',
+          faq_a4: 'Set the Next Renewal Date and toggle Auto-renew ON. Items due within 7 or 30 days are highlighted at the top, and each row includes a one-click .ics calendar reminder button.',
+          bookmark_hint: '💡 Bookmark this page (Ctrl+D / Add to Home Screen) for your monthly subscription and fixed cost audit.',
+          privacy_link: 'Privacy Policy',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Provided as-is for estimation. The developer assumes no liability for any damages resulting from use.',
+          btn_undo: 'Undo',
+          empty_list: 'No items yet. Add a subscription above or click "Load Sample Data".',
+          empty_chart: 'Add active recurring items to view the category breakdown chart.',
+          lbl_monthly_short: 'Monthly',
+          lbl_yearly_short: 'Annual',
+          lbl_onetime_short: 'One-time',
+          lbl_active_count: 'Active',
+          lbl_canceled_count: 'Canceled',
+          lbl_3y_cum: '3-Year Total',
+          lbl_5y_save: '5-Yr Savings',
+          lbl_items: 'items',
+          btn_edit: 'Edit',
+          btn_del: 'Delete',
+          btn_ics: '.ics',
+          row_more: 'Details / Payment / Tax Note',
+          confirm_clear: 'Clear all subscription data? (You can Undo right after.)',
+          confirm_import_mode: 'Choose JSON import mode:\nOK = Merge with current list\nCancel = Replace entire list',
+          msg_cleared: 'All data cleared.',
+          msg_deleted: 'Item deleted.',
+          msg_copied: 'Summary copied to clipboard!',
+          msg_shared: 'Share URL copied!',
+          msg_sample_loaded: 'Loaded 3 sample items.',
+          msg_imported: 'JSON backup imported.',
+          msg_invalid_json: 'Invalid JSON file.',
+          fx_warn_prefix: 'Foreign currency items without a manual rate are shown as separate subtotals: ',
+          badge_due_7: 'Due in 7 days',
+          badge_due_30: 'Due in 30 days',
+          badge_trial: 'Trial Ending Soon'
+        },
+        zh: {
+          top_disclaimer: '本工具仅供估算参考。税务、会计及合同最终判断请咨询专业人士。所有输入数据仅保存在您的浏览器本地。',
+          app_title: '快捷固定费用与订阅审计工具｜免注册・本地浏览器',
+          privacy_badge: '100% 本地处理 — 您的数据绝不会离开浏览器',
+          btn_share: '分享',
+          alert_heading: '⚠️ 即将续费、自动扣款及试用结束提醒',
+          kpi_monthly: '月度折算（使用中・定期）',
+          kpi_annual: '年度折算（使用中・定期）',
+          kpi_3y_5y: '3年 / 5年 累计成本',
+          kpi_cancel_impact: '拟取消节省影响（年度）',
+          kpi_saved_year: '今年已节省金额（已取消）',
+          kpi_biz: '商业支出合计（月 / 年）',
+          kpi_personal: '个人支出合计（月 / 年）',
+          form_title: '＋ 添加订阅 / 固定费用',
+          form_title_edit: '✎ 编辑项目',
+          btn_load_sample: '加载3条示例数据',
+          btn_clear_all: '清空全部数据',
+          label_name: '服务名称',
+          ph_name: '例: Adobe CC / Netflix / AWS',
+          label_amount: '金额与币种',
+          label_cycle: '付费周期',
+          cycle_monthly: '按月',
+          cycle_yearly: '按年',
+          cycle_quarterly: '按季 (3个月)',
+          cycle_weekly: '按周',
+          cycle_biennial: '每两年',
+          cycle_onetime: '一次性 / 买断',
+          label_status: '状态',
+          status_active: '使用中 (Active)',
+          status_cancel_soon: '拟取消 (Cancel Soon)',
+          status_paused: '已暂停 (Paused)',
+          status_canceled: '已取消 (Canceled)',
+          btn_add: '添加到列表',
+          btn_update: '保存修改',
+          btn_cancel_edit: '取消编辑',
+          details_summary: '▼ 更多选项（商业/个人、分类、支付方式、税务备注、下次续费日、手动汇率）',
+          label_type: '类型（商业 / 个人）',
+          type_personal: '个人用 (Personal)',
+          type_business: '商业支出 (Business)',
+          label_category: '分类',
+          cat_saas: 'SaaS / 办公工具',
+          cat_ai: 'AI / 开发工具',
+          cat_ent: '娱乐 / 视频',
+          cat_cloud: '服务器 / 云服务',
+          cat_util: '通讯 / 水电',
+          cat_other: '其他',
+          label_payment: '支付方式',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: '税务 / 备注',
+          ph_tax_note: '例: VAT / 发票号 / 含税',
+          label_next_date: '下次续费日期',
+          label_fx_rate: '手动汇率 (1 外币 = 基准币种)',
+          ph_fx_rate: '留空则按币种分别小计',
+          label_auto_renew: '自动续费',
+          auto_renew_on: 'ON（自动扣款）',
+          list_heading: '已登记订阅与固定费用列表',
+          sort_label: '排序:',
+          sort_amount: '金额从高到低',
+          sort_date: '续费日最近',
+          chart_heading: '分类成本占比（月度折算）',
+          export_heading: '导出、备份、打印与分享',
+          btn_csv: '导出 CSV (UTF-8)',
+          btn_export_json: '导出备份 (JSON)',
+          btn_import_json: '导入 JSON',
+          btn_print: 'A4 打印 / 存为 PDF',
+          btn_copy_result: '复制结果',
+          btn_share_result: '分享工具',
+          result_disclaimer: '【免责声明】所有金额与节省测算均为估算值，实际扣款金额及汇率以账单为准。',
+          print_checked_date: '审计日期:',
+          print_signature: '签名:',
+          seo_h2_about: '免注册・无需绑定银行卡的免费订阅管理工具',
+          seo_p_about: '本工具是一款注重隐私的<strong>free subscription tracker no bank link</strong>与<strong>private subscription audit tool local storage</strong>应用，无需登录或上传数据，打开即可盘点您的所有定期支出。',
+          seo_h3_logic: '定期成本计算与5年节省模拟',
+          seo_p_logic: '内置<strong>recurring cost calculator annual savings</strong>与<strong>cancel subscription savings calculator 5 year</strong>逻辑，自动换算周/月/季/年/两年周期，并区分商业与个人支出，适合作为<strong>saas spend calculator small business free</strong>。',
+          seo_h3_privacy: '本地存储、CSV导出与.ics日历提醒',
+          seo_p_privacy: '支持一键导出带BOM的UTF-8 CSV文件及生成更新前3天的.ics日历提醒，全程无外部API传输。',
+          faq_heading: '常见问题 (FAQ)',
+          faq_q1: '真的免费且免注册吗？数据保存在哪里？',
+          faq_a1: '完全免费免登录，所有数据均自动保存在浏览器本地 LocalStorage 中。',
+          faq_q2: '外币订阅如何计算？',
+          faq_a2: '填写手动汇率即可自动折算合并；留空则按原币种分别小计显示。',
+          faq_q3: '如何迁移数据到其他设备？',
+          faq_a3: '使用 JSON 备份导出，在新设备导入时可选择“合并”或“覆盖”。',
+          faq_q4: '如何避免忘记取消免费试用？',
+          faq_a4: '设置下次续费日并开启自动续费，7天/30天内到期的项目会置顶高亮，并可下载 .ics 日历提醒。',
+          bookmark_hint: '💡 建议收藏本页（Ctrl+D），方便每月进行订阅与固定费用盘点。',
+          privacy_link: '隐私政策',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — 仅供估算参考，开发者不对使用本工具导致的任何损失负责。',
+          btn_undo: '撤销',
+          empty_list: '暂无记录，请添加项目或点击“加载3条示例数据”。',
+          empty_chart: '添加使用中的定期项目后将显示分类图表。',
+          lbl_monthly_short: '月额',
+          lbl_yearly_short: '年额',
+          lbl_onetime_short: '一次性',
+          lbl_active_count: '使用中',
+          lbl_canceled_count: '已取消',
+          lbl_3y_cum: '3年累计',
+          lbl_5y_save: '5年节省',
+          lbl_items: '项',
+          btn_edit: '编辑',
+          btn_del: '删除',
+          btn_ics: '.ics',
+          row_more: '详情 / 支付方式 / 备注',
+          confirm_clear: '确定清空所有数据吗？（完成后可立即撤销）',
+          confirm_import_mode: '请选择JSON导入方式:\n确定 = 合并到当前列表 (Merge)\n取消 = 覆盖当前列表 (Replace)',
+          msg_cleared: '已清空所有数据。',
+          msg_deleted: '已删除项目。',
+          msg_copied: '结果已复制到剪贴板！',
+          msg_shared: '分享链接已复制！',
+          msg_sample_loaded: '已加载3条示例数据。',
+          msg_imported: 'JSON备份导入成功。',
+          msg_invalid_json: '无效的JSON文件。',
+          fx_warn_prefix: '以下外币项目未填汇率，已按币种分别小计：',
+          badge_due_7: '7天内自动扣款',
+          badge_due_30: '30天内续费',
+          badge_trial: '试用即将结束'
+        },
+        ko: {
+          top_disclaimer: '본 도구는 참고용 시뮬레이션입니다. 세무・회계・계약의 최종 판단은 전문가와 상의하십시오. 입력 데이터는 브라우저에만 저장됩니다.',
+          app_title: '퀵 고정비 & 구독 감사 도구｜가입 불필요・브라우저 완결',
+          privacy_badge: '100% 로컬 처리 — 데이터는 브라우저 밖으로 전송되지 않습니다',
+          btn_share: '공유',
+          alert_heading: '⚠️ 갱신일・자동 결제・체험 종료 알림',
+          kpi_monthly: '월간 환산 (이용중・정기)',
+          kpi_annual: '연간 환산 (이용중・정기)',
+          kpi_3y_5y: '3년 / 5년 누적 비용',
+          kpi_cancel_impact: '해지 후보 절약 효과 (연간)',
+          kpi_saved_year: '확정된 연간 절감액 (해지 완료)',
+          kpi_biz: '사업 경비 합계 (월 / 연)',
+          kpi_personal: '개인 지출 합계 (월 / 연)',
+          form_title: '＋ 구독・고정비 추가',
+          form_title_edit: '✎ 항목 수정',
+          btn_load_sample: '샘플 3건 불러오기',
+          btn_clear_all: '전체 삭제',
+          label_name: '서비스명',
+          ph_name: '예: Adobe CC / Netflix / AWS',
+          label_amount: '금액・통화',
+          label_cycle: '결제 주기',
+          cycle_monthly: '월간',
+          cycle_yearly: '연간',
+          cycle_quarterly: '분기 (3개월)',
+          cycle_weekly: '주간',
+          cycle_biennial: '격년 (2년)',
+          cycle_onetime: '단발 (One-time)',
+          label_status: '상태',
+          status_active: '이용중 (Active)',
+          status_cancel_soon: '해지 후보 (Cancel Soon)',
+          status_paused: '일시중지 (Paused)',
+          status_canceled: '해지 완료 (Canceled)',
+          btn_add: '목록에 추가',
+          btn_update: '수정 저장',
+          btn_cancel_edit: '수정 취소',
+          details_summary: '▼ 상세 옵션 (사업/개인, 카테고리, 결제수단, 세금메모, 다음갱신일, 수동환율)',
+          label_type: '구분 (사업 / 개인)',
+          type_personal: '개인용 (Personal)',
+          type_business: '사업 경비 (Business)',
+          label_category: '카테고리',
+          cat_saas: 'SaaS / 업무 도구',
+          cat_ai: 'AI / 개발',
+          cat_ent: '엔터테인먼트 / 영상',
+          cat_cloud: '서버 / 클라우드',
+          cat_util: '통신 / 공과금',
+          cat_other: '기타',
+          label_payment: '결제수단',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: '세금 구분 / 메모',
+          ph_tax_note: '예: 부가세 10% / 세금계산서',
+          label_next_date: '다음 갱신일',
+          label_fx_rate: '수동 환율 (1 외화 = 기준통화)',
+          ph_fx_rate: '미입력 시 통화별 소계',
+          label_auto_renew: '자동 갱신',
+          auto_renew_on: 'ON (자동 결제)',
+          list_heading: '등록된 구독・고정비 목록',
+          sort_label: '정렬:',
+          sort_amount: '금액 높은순',
+          sort_date: '갱신일 임박순',
+          chart_heading: '카테고리별 비용 비중 (월간)',
+          export_heading: '내보내기・백업・인쇄・공유',
+          btn_csv: 'CSV 내보내기 (UTF-8)',
+          btn_export_json: '백업 내보내기 (JSON)',
+          btn_import_json: 'JSON 가져오기',
+          btn_print: 'A4 인쇄 / PDF 저장',
+          btn_copy_result: '결과 복사',
+          btn_share_result: '도구 공유',
+          result_disclaimer: '[면책조항] 표시된 금액과 절감액은 입력값 기반의 추정치입니다. 실제 청구액은 결제 내역을 확인하세요.',
+          print_checked_date: '확인일:',
+          print_signature: '서명:',
+          seo_h2_about: '가입 불필요・계좌 연동 없는 무료 구독 관리 도구',
+          seo_p_about: '은행 계좌 연동 없이 바로 사용하는 <strong>free subscription tracker no bank link</strong> / <strong>private subscription audit tool local storage</strong> 도구입니다.',
+          seo_h3_logic: '정기 비용 계산 및 5년 절약 시뮬레이터',
+          seo_p_logic: '<strong>recurring cost calculator annual savings</strong>와 <strong>cancel subscription savings calculator 5 year</strong> 로직으로 모든 주기를 자동 환산하고 사업 경비와 개인 지출을 분리합니다.',
+          seo_h3_privacy: '로컬 저장・CSV 출력・.ics 캘린더 알림',
+          seo_p_privacy: '모든 데이터는 브라우저 LocalStorage에만 저장되며, BOM 포함 CSV 및 .ics 캘린더 알림 파일을 지원합니다.',
+          faq_heading: '자주 묻는 질문 (FAQ)',
+          faq_q1: '정말 무료이며 가입이 필요 없나요?',
+          faq_a1: '네, 완전 무료이며 모든 데이터는 브라우저 LocalStorage에만 저장됩니다.',
+          faq_q2: '외화 구독은 어떻게 계산되나요?',
+          faq_a2: '수동 환율을 입력하면 기준 통화로 환산 합산되며, 미입력 시 통화별 소계로 표시됩니다.',
+          faq_q3: '다른 기기로 데이터를 옮길 수 있나요?',
+          faq_a3: 'JSON 백업 내보내기/가져오기(병합 또는 덮어쓰기)를 지원합니다.',
+          faq_q4: '무료 체험 해지 잊음 방지 기능이 있나요?',
+          faq_a4: '7일/30일 이내 갱신 항목 강조 표시 및 .ics 캘린더 알림 다운로드를 제공합니다.',
+          bookmark_hint: '💡 브라우저 북마크(Ctrl+D)에 저장하여 매월 고정비를 점검해 보세요.',
+          privacy_link: '개인정보처리방침',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — 추정용 도구이며 이용에 따른 손해에 책임을 지지 않습니다.',
+          btn_undo: '되돌리기',
+          empty_list: '등록된 항목이 없습니다. 항목을 추가하거나 샘플을 불러오세요.',
+          empty_chart: '이용중인 정기 항목을 추가하면 그래프가 표시됩니다.',
+          lbl_monthly_short: '월간',
+          lbl_yearly_short: '연간',
+          lbl_onetime_short: '단발',
+          lbl_active_count: '이용중',
+          lbl_canceled_count: '해지완료',
+          lbl_3y_cum: '3년 누적',
+          lbl_5y_save: '5년 절약',
+          lbl_items: '건',
+          btn_edit: '수정',
+          btn_del: '삭제',
+          btn_ics: '.ics',
+          row_more: '상세 / 결제수단 / 메모',
+          confirm_clear: '모든 데이터를 삭제하시겠습니까? (직후 되돌리기 가능)',
+          confirm_import_mode: 'JSON 가져오기 방식을 선택하세요:\n확인 = 현재 목록에 추가 (Merge)\n취소 = 덮어쓰기 (Replace)',
+          msg_cleared: '전체 데이터를 삭제했습니다.',
+          msg_deleted: '항목을 삭제했습니다.',
+          msg_copied: '클립보드에 복사되었습니다!',
+          msg_shared: '공유 URL이 복사되었습니다!',
+          msg_sample_loaded: '샘플 3건을 불러왔습니다.',
+          msg_imported: 'JSON 백업을 불러왔습니다.',
+          msg_invalid_json: '유효하지 않은 JSON 파일입니다.',
+          fx_warn_prefix: '환율 미입력 외화 항목은 통화별 소계로 표시됩니다: ',
+          badge_due_7: '7일 이내 자동결제',
+          badge_due_30: '30일 이내 갱신',
+          badge_trial: '체험 종료 임박'
+        }
+,es: {
+          top_disclaimer: 'Solo para fines de estimación. Verifique impuestos, contabilidad y contratos con un profesional. Todos los datos permanecen en su navegador.',
+          app_title: 'Auditoría Rápida de Suscripciones y Costos Fijos｜Sin Registro',
+          privacy_badge: '100% Procesamiento Local — Sus datos nunca salen del navegador',
+          btn_share: 'Compartir',
+          alert_heading: '⚠️ Alertas de Renovación, Cobro Automático y Pruebas',
+          kpi_monthly: 'Mensual Recurrente (Activo)',
+          kpi_annual: 'Anual Recurrente (Activo)',
+          kpi_3y_5y: 'Acumulado 3 Años / 5 Años',
+          kpi_cancel_impact: 'Ahorro por Cancelación (Anual)',
+          kpi_saved_year: 'Ahorrado Este Año (Cancelado)',
+          kpi_biz: 'Gastos de Negocio (Mes / Año)',
+          kpi_personal: 'Gastos Personales (Mes / Año)',
+          form_title: '＋ Añadir Suscripción / Costo Fijo',
+          form_title_edit: '✎ Editar Elemento',
+          btn_load_sample: 'Cargar 3 Ejemplos',
+          btn_clear_all: 'Borrar Todo',
+          label_name: 'Nombre del Servicio',
+          ph_name: 'ej. Adobe CC / Netflix / AWS',
+          label_amount: 'Importe y Moneda',
+          label_cycle: 'Ciclo de Facturación',
+          cycle_monthly: 'Mensual',
+          cycle_yearly: 'Anual',
+          cycle_quarterly: 'Trimestral (3 meses)',
+          cycle_weekly: 'Semanal',
+          cycle_biennial: 'Bienal (2 años)',
+          cycle_onetime: 'Pago único',
+          label_status: 'Estado',
+          status_active: 'Activo',
+          status_cancel_soon: 'Cancelar pronto',
+          status_paused: 'Pausado',
+          status_canceled: 'Cancelado',
+          btn_add: 'Añadir a la lista',
+          btn_update: 'Guardar cambios',
+          btn_cancel_edit: 'Cancelar edición',
+          details_summary: '▼ Más opciones (Negocio/Personal, Categoría, Pago, Impuestos, Próxima renovación, Tipo de cambio)',
+          label_type: 'Tipo (Negocio / Personal)',
+          type_personal: 'Personal',
+          type_business: 'Negocio / Deducible',
+          label_category: 'Categoría',
+          cat_saas: 'SaaS / Productividad',
+          cat_ai: 'IA / Desarrollo',
+          cat_ent: 'Entretenimiento',
+          cat_cloud: 'Servidor / Nube',
+          cat_util: 'Servicios / Telecom',
+          cat_other: 'Otros',
+          label_payment: 'Método de pago',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: 'Impuesto / Nota',
+          ph_tax_note: 'ej. IVA 21% / Factura',
+          label_next_date: 'Próxima renovación',
+          label_fx_rate: 'Tasa manual (1 Extranjera = Base)',
+          ph_fx_rate: 'Vacío = subtotal por moneda',
+          label_auto_renew: 'Renovación automática',
+          auto_renew_on: 'ON (Cobro auto.)',
+          list_heading: 'Lista de Suscripciones y Costos',
+          sort_label: 'Ordenar:',
+          sort_amount: 'Mayor a menor',
+          sort_date: 'Próxima renovación',
+          chart_heading: 'Desglose por Categoría (Mensual Activo)',
+          export_heading: 'Exportar, Respaldar, Imprimir y Compartir',
+          btn_csv: 'Exportar CSV (UTF-8)',
+          btn_export_json: 'Exportar Respaldo (JSON)',
+          btn_import_json: 'Importar JSON',
+          btn_print: 'Imprimir A4 / PDF',
+          btn_copy_result: 'Copiar Resumen',
+          btn_share_result: 'Compartir',
+          result_disclaimer: '[Aviso legal] Todos los totales y ahorros son estimaciones basadas en sus datos.',
+          print_checked_date: 'Fecha de auditoría:',
+          print_signature: 'Firma:',
+          seo_h2_about: '¿Qué es un rastreador de suscripciones gratuito sin vínculo bancario?',
+          seo_p_about: 'Una herramienta <strong>free subscription tracker no bank link</strong> y <strong>private subscription audit tool local storage</strong> sin registro ni envío de datos.',
+          seo_h3_logic: 'Cálculo recurrente y simulador de ahorro a 5 años',
+          seo_p_logic: 'Convierte planes semanales, mensuales, trimestrales y anuales con lógica de <strong>recurring cost calculator annual savings</strong> y separa gastos comerciales de personales.',
+          seo_h3_privacy: 'LocalStorage, CSV y recordatorios .ics',
+          seo_p_privacy: 'Todo se guarda en su navegador. Exporte CSV UTF-8 y recordatorios de calendario .ics sin API externas.',
+          faq_heading: 'Preguntas Frecuentes (FAQ)',
+          faq_q1: '¿Es realmente gratis y sin cuenta?',
+          faq_a1: 'Sí, todo se guarda localmente en LocalStorage.',
+          faq_q2: '¿Cómo se manejan las monedas extranjeras?',
+          faq_a2: 'Introduzca una tasa manual para convertir, o déjela en blanco para ver subtotales por moneda.',
+          faq_q3: '¿Puedo migrar mis datos?',
+          faq_a3: 'Use Exportar/Importar JSON con opciones de Fusionar o Reemplazar.',
+          faq_q4: '¿Cómo evito olvidar pruebas gratuitas?',
+          faq_a4: 'Se destacan los vencimientos a 7 y 30 días y puede descargar un recordatorio .ics.',
+          bookmark_hint: '💡 Guarde esta página en favoritos (Ctrl+D) para su revisión mensual.',
+          privacy_link: 'Política de Privacidad',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Herramienta de estimación sin responsabilidad por daños.',
+          btn_undo: 'Deshacer',
+          empty_list: 'Aún no hay elementos. Añada uno o cargue 3 ejemplos.',
+          empty_chart: 'Añada elementos activos para ver el gráfico.',
+          lbl_monthly_short: 'Mensual',
+          lbl_yearly_short: 'Anual',
+          lbl_onetime_short: 'Único',
+          lbl_active_count: 'Activos',
+          lbl_canceled_count: 'Cancelados',
+          lbl_3y_cum: 'Total 3 años',
+          lbl_5y_save: 'Ahorro 5 años',
+          lbl_items: 'elementos',
+          btn_edit: 'Editar',
+          btn_del: 'Eliminar',
+          btn_ics: '.ics',
+          row_more: 'Detalles / Pago / Nota',
+          confirm_clear: '¿Borrar todos los datos? (Puede deshacer justo después.)',
+          confirm_import_mode: 'Modo de importación JSON:\nAceptar = Fusionar (Merge)\nCancelar = Reemplazar (Replace)',
+          msg_cleared: 'Todos los datos borrados.',
+          msg_deleted: 'Elemento eliminado.',
+          msg_copied: '¡Resumen copiado!',
+          msg_shared: '¡Enlace copiado!',
+          msg_sample_loaded: '3 ejemplos cargados.',
+          msg_imported: 'Respaldo JSON importado.',
+          msg_invalid_json: 'Archivo JSON inválido.',
+          fx_warn_prefix: 'Monedas extranjeras sin tasa manual (subtotales): ',
+          badge_due_7: 'Cobro en 7 días',
+          badge_due_30: 'Vence en 30 días',
+          badge_trial: 'Fin de prueba próximo'
+        },
+        pt: {
+          top_disclaimer: 'Apenas para estimativa. Verifique impostos, contabilidade e contratos com um profissional. Os dados ficam apenas no seu navegador.',
+          app_title: 'Auditoria Rápida de Assinaturas e Custos Fixos｜Sem Cadastro',
+          privacy_badge: '100% Processamento Local — Seus dados nunca saem do navegador',
+          btn_share: 'Compartilhar',
+          alert_heading: '⚠️ Alertas de Renovação, Cobrança Automática e Testes',
+          kpi_monthly: 'Mensal Recorrente (Ativo)',
+          kpi_annual: 'Anual Recorrente (Ativo)',
+          kpi_3y_5y: 'Acumulado 3 Anos / 5 Anos',
+          kpi_cancel_impact: 'Economia ao Cancelar (Anual)',
+          kpi_saved_year: 'Economizado Este Ano (Cancelado)',
+          kpi_biz: 'Despesas de Negócio (Mês / Ano)',
+          kpi_personal: 'Despesas Pessoais (Mês / Ano)',
+          form_title: '＋ Adicionar Assinatura / Custo Fixo',
+          form_title_edit: '✎ Editar Item',
+          btn_load_sample: 'Carregar 3 Exemplos',
+          btn_clear_all: 'Limpar Tudo',
+          label_name: 'Nome do Serviço',
+          ph_name: 'ex. Adobe CC / Netflix / AWS',
+          label_amount: 'Valor e Moeda',
+          label_cycle: 'Ciclo de Cobrança',
+          cycle_monthly: 'Mensal',
+          cycle_yearly: 'Anual',
+          cycle_quarterly: 'Trimestral (3 meses)',
+          cycle_weekly: 'Semanal',
+          cycle_biennial: 'Bienal (2 anos)',
+          cycle_onetime: 'Pagamento único',
+          label_status: 'Status',
+          status_active: 'Ativo',
+          status_cancel_soon: 'Cancelar em breve',
+          status_paused: 'Pausado',
+          status_canceled: 'Cancelado',
+          btn_add: 'Adicionar à lista',
+          btn_update: 'Salvar alterações',
+          btn_cancel_edit: 'Cancelar edição',
+          details_summary: '▼ Mais opções (Negócio/Pessoal, Categoria, Pagamento, Nota Fiscal, Renovação, Câmbio)',
+          label_type: 'Tipo (Negócio / Pessoal)',
+          type_personal: 'Pessoal',
+          type_business: 'Negócio / Dedutível',
+          label_category: 'Categoria',
+          cat_saas: 'SaaS / Produtividade',
+          cat_ai: 'IA / Desenvolvimento',
+          cat_ent: 'Entretenimento',
+          cat_cloud: 'Servidor / Nuvem',
+          cat_util: 'Serviços / Telecom',
+          cat_other: 'Outros',
+          label_payment: 'Forma de pagamento',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: 'Imposto / Nota',
+          ph_tax_note: 'ex. Nota fiscal / VAT',
+          label_next_date: 'Próxima renovação',
+          label_fx_rate: 'Taxa manual (1 Estrangeira = Base)',
+          ph_fx_rate: 'Vazio = subtotal por moeda',
+          label_auto_renew: 'Renovação automática',
+          auto_renew_on: 'ON (Cobrança auto.)',
+          list_heading: 'Lista de Assinaturas e Custos',
+          sort_label: 'Ordenar:',
+          sort_amount: 'Maior para menor',
+          sort_date: 'Próxima renovação',
+          chart_heading: 'Distribuição por Categoria (Mensal Ativo)',
+          export_heading: 'Exportar, Backup, Imprimir e Compartilhar',
+          btn_csv: 'Exportar CSV (UTF-8)',
+          btn_export_json: 'Exportar Backup (JSON)',
+          btn_import_json: 'Importar JSON',
+          btn_print: 'Imprimir A4 / PDF',
+          btn_copy_result: 'Copiar Resumo',
+          btn_share_result: 'Compartilhar',
+          result_disclaimer: '[Aviso] Todos os valores e economias são estimativas baseadas nos seus dados.',
+          print_checked_date: 'Data da auditoria:',
+          print_signature: 'Assinatura:',
+          seo_h2_about: 'Rastreador de assinaturas gratuito sem vínculo bancário',
+          seo_p_about: 'Uma ferramenta <strong>free subscription tracker no bank link</strong> e <strong>private subscription audit tool local storage</strong> sem login.',
+          seo_h3_logic: 'Simulador de economia em 5 anos',
+          seo_p_logic: 'Cálculo automático <strong>recurring cost calculator annual savings</strong> com separação de despesas de negócio e pessoais.',
+          seo_h3_privacy: 'LocalStorage, CSV e .ics',
+          seo_p_privacy: 'Exporte CSV UTF-8 e lembretes de calendário .ics sem enviar dados para servidores.',
+          faq_heading: 'Perguntas Frequentes (FAQ)',
+          faq_q1: 'É realmente grátis e sem cadastro?',
+          faq_a1: 'Sim, tudo é salvo no LocalStorage do navegador.',
+          faq_q2: 'Como funcionam moedas estrangeiras?',
+          faq_a2: 'Informe a taxa manual ou deixe em branco para subtotais por moeda.',
+          faq_q3: 'Posso transferir meus dados?',
+          faq_a3: 'Use Exportar/Importar JSON (Mesclar ou Substituir).',
+          faq_q4: 'Como evitar esquecer períodos de teste?',
+          faq_a4: 'Destacamos vencimentos em 7/30 dias e geramos arquivos .ics.',
+          bookmark_hint: '💡 Salve nos favoritos (Ctrl+D) para sua revisão mensal.',
+          privacy_link: 'Política de Privacidade',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Apenas para estimativa.',
+          btn_undo: 'Desfazer',
+          empty_list: 'Nenhum item ainda. Adicione acima ou carregue 3 exemplos.',
+          empty_chart: 'Adicione itens ativos para ver o gráfico.',
+          lbl_monthly_short: 'Mensal',
+          lbl_yearly_short: 'Anual',
+          lbl_onetime_short: 'Único',
+          lbl_active_count: 'Ativos',
+          lbl_canceled_count: 'Cancelados',
+          lbl_3y_cum: 'Total 3 anos',
+          lbl_5y_save: 'Economia 5 anos',
+          lbl_items: 'itens',
+          btn_edit: 'Editar',
+          btn_del: 'Excluir',
+          btn_ics: '.ics',
+          row_more: 'Detalhes / Pagamento / Nota',
+          confirm_clear: 'Limpar todos os dados? (Pode desfazer em seguida.)',
+          confirm_import_mode: 'Modo de importação JSON:\nOK = Mesclar (Merge)\nCancelar = Substituir (Replace)',
+          msg_cleared: 'Todos os dados foram limpos.',
+          msg_deleted: 'Item excluído.',
+          msg_copied: 'Resumo copiado!',
+          msg_shared: 'Link copiado!',
+          msg_sample_loaded: '3 exemplos carregados.',
+          msg_imported: 'Backup JSON importado.',
+          msg_invalid_json: 'Arquivo JSON inválido.',
+          fx_warn_prefix: 'Moedas estrangeiras sem taxa manual (subtotais): ',
+          badge_due_7: 'Cobrança em 7 dias',
+          badge_due_30: 'Vence em 30 dias',
+          badge_trial: 'Fim do teste próximo'
+        },
+        fr: {
+          top_disclaimer: 'À titre estimatif uniquement. Vérifiez vos impôts et contrats auprès d’un professionnel. Les données restent dans votre navigateur.',
+          app_title: 'Audit Rapide d’Abonnements et Coûts Fixes｜Sans Inscription',
+          privacy_badge: '100% Traitement Local — Vos données ne quittent jamais votre navigateur',
+          btn_share: 'Partager',
+          alert_heading: '⚠️ Alertes de Renouvellement, Prélèvement Auto et Essais',
+          kpi_monthly: 'Mensuel Récurrent (Actif)',
+          kpi_annual: 'Annuel Récurrent (Actif)',
+          kpi_3y_5y: 'Cumul 3 Ans / 5 Ans',
+          kpi_cancel_impact: 'Économie Potentielle (Annuelle)',
+          kpi_saved_year: 'Économisé Cette Année (Résilié)',
+          kpi_biz: 'Dépenses Pro (Mois / An)',
+          kpi_personal: 'Dépenses Perso (Mois / An)',
+          form_title: '＋ Ajouter un Abonnement / Coût Fixe',
+          form_title_edit: '✎ Modifier l’élément',
+          btn_load_sample: 'Charger 3 Exemples',
+          btn_clear_all: 'Tout Effacer',
+          label_name: 'Nom du Service',
+          ph_name: 'ex. Adobe CC / Netflix / AWS',
+          label_amount: 'Montant et Devise',
+          label_cycle: 'Cycle de Facturation',
+          cycle_monthly: 'Mensuel',
+          cycle_yearly: 'Annuel',
+          cycle_quarterly: 'Trimestriel (3 mois)',
+          cycle_weekly: 'Hebdomadaire',
+          cycle_biennial: 'Biennal (2 ans)',
+          cycle_onetime: 'Paiement unique',
+          label_status: 'Statut',
+          status_active: 'Actif',
+          status_cancel_soon: 'À résilier',
+          status_paused: 'En pause',
+          status_canceled: 'Résilié',
+          btn_add: 'Ajouter à la liste',
+          btn_update: 'Enregistrer',
+          btn_cancel_edit: 'Annuler',
+          details_summary: '▼ Plus d’options (Pro/Perso, Catégorie, Paiement, Note fiscale, Renouvellement, Taux)',
+          label_type: 'Type (Pro / Perso)',
+          type_personal: 'Personnel',
+          type_business: 'Professionnel / Déductible',
+          label_category: 'Catégorie',
+          cat_saas: 'SaaS / Productivité',
+          cat_ai: 'IA / Développement',
+          cat_ent: 'Divertissement',
+          cat_cloud: 'Hébergement / Cloud',
+          cat_util: 'Télécom / Énergie',
+          cat_other: 'Autre',
+          label_payment: 'Moyen de paiement',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: 'TVA / Note',
+          ph_tax_note: 'ex. TVA 20% / Facture',
+          label_next_date: 'Prochain renouvellement',
+          label_fx_rate: 'Taux manuel (1 Étrangère = Base)',
+          ph_fx_rate: 'Vide = sous-total par devise',
+          label_auto_renew: 'Renouvellement auto',
+          auto_renew_on: 'ON (Prélèvement auto)',
+          list_heading: 'Liste des Abonnements et Coûts',
+          sort_label: 'Trier :',
+          sort_amount: 'Décroissant',
+          sort_date: 'Prochaine échéance',
+          chart_heading: 'Répartition par Catégorie (Mensuel Actif)',
+          export_heading: 'Export, Sauvegarde, Impression et Partage',
+          btn_csv: 'Exporter CSV (UTF-8)',
+          btn_export_json: 'Export JSON',
+          btn_import_json: 'Importer JSON',
+          btn_print: 'Imprimer A4 / PDF',
+          btn_copy_result: 'Copier le résumé',
+          btn_share_result: 'Partager',
+          result_disclaimer: '[Avertissement] Tous les montants sont des estimations basées sur vos saisies.',
+          print_checked_date: 'Date d’audit :',
+          print_signature: 'Signature :',
+          seo_h2_about: 'Suivi d’abonnements gratuit sans lien bancaire',
+          seo_p_about: 'Un outil <strong>free subscription tracker no bank link</strong> et <strong>private subscription audit tool local storage</strong> 100% privé.',
+          seo_h3_logic: 'Calculateur d’économies sur 5 ans',
+          seo_p_logic: 'Conversion automatique (<strong>recurring cost calculator annual savings</strong>) avec séparation Pro / Perso.',
+          seo_h3_privacy: 'LocalStorage, CSV et rappels .ics',
+          seo_p_privacy: 'Exportez un CSV UTF-8 et des rappels de calendrier .ics sans API externe.',
+          faq_heading: 'Questions Fréquentes (FAQ)',
+          faq_q1: 'Est-ce vraiment gratuit et sans compte ?',
+          faq_a1: 'Oui, tout est stocké localement dans LocalStorage.',
+          faq_q2: 'Comment sont gérées les devises étrangères ?',
+          faq_a2: 'Entrez un taux manuel ou laissez vide pour des sous-totaux séparés.',
+          faq_q3: 'Puis-je transférer mes données ?',
+          faq_a3: 'Via Export/Import JSON (Fusionner ou Remplacer).',
+          faq_q4: 'Comment ne pas oublier un essai gratuit ?',
+          faq_a4: 'Alerte à 7/30 jours et téléchargement de rappel .ics.',
+          bookmark_hint: '💡 Ajoutez cette page aux favoris (Ctrl+D) pour votre audit mensuel.',
+          privacy_link: 'Politique de Confidentialité',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Outil estimatif sans garantie.',
+          btn_undo: 'Annuler',
+          empty_list: 'Aucun élément. Ajoutez-en un ou chargez 3 exemples.',
+          empty_chart: 'Ajoutez des éléments actifs pour afficher le graphique.',
+          lbl_monthly_short: 'Mensuel',
+          lbl_yearly_short: 'Annuel',
+          lbl_onetime_short: 'Unique',
+          lbl_active_count: 'Actifs',
+          lbl_canceled_count: 'Résiliés',
+          lbl_3y_cum: 'Total 3 ans',
+          lbl_5y_save: 'Économie 5 ans',
+          lbl_items: 'éléments',
+          btn_edit: 'Modifier',
+          btn_del: 'Supprimer',
+          btn_ics: '.ics',
+          row_more: 'Détails / Paiement / Note',
+          confirm_clear: 'Tout effacer ? (Annulation possible juste après.)',
+          confirm_import_mode: 'Mode d’import JSON :\nOK = Fusionner (Merge)\nAnnuler = Remplacer (Replace)',
+          msg_cleared: 'Toutes les données ont été effacées.',
+          msg_deleted: 'Élément supprimé.',
+          msg_copied: 'Résumé copié !',
+          msg_shared: 'Lien copié !',
+          msg_sample_loaded: '3 exemples chargés.',
+          msg_imported: 'Sauvegarde JSON importée.',
+          msg_invalid_json: 'Fichier JSON invalide.',
+          fx_warn_prefix: 'Devises sans taux manuel (sous-totaux) : ',
+          badge_due_7: 'Prélèvement sous 7 j',
+          badge_due_30: 'Échéance sous 30 j',
+          badge_trial: 'Fin d’essai proche'
+        },
+        de: {
+          top_disclaimer: 'Nur zu Schätzzwecken. Bitte prüfen Sie Steuern und Verträge fachlich. Alle Daten bleiben lokal in Ihrem Browser.',
+          app_title: 'Schnelles Abo- & Fixkosten-Audit｜Ohne Anmeldung',
+          privacy_badge: '100% Lokale Verarbeitung — Ihre Daten verlassen nie Ihren Browser',
+          btn_share: 'Teilen',
+          alert_heading: '⚠️ Hinweise zu Verlängerungen, Abbuchungen & Testphasen',
+          kpi_monthly: 'Monatlich Wiederkehrend (Aktiv)',
+          kpi_annual: 'Jährlich Wiederkehrend (Aktiv)',
+          kpi_3y_5y: '3-Jahres- / 5-Jahres-Summe',
+          kpi_cancel_impact: 'Einsparpotenzial (Jährlich)',
+          kpi_saved_year: 'Dieses Jahr Gespart (Gekündigt)',
+          kpi_biz: 'Geschäftskosten (Mt / Jahr)',
+          kpi_personal: 'Privatkosten (Mt / Jahr)',
+          form_title: '＋ Abo / Fixkosten hinzufügen',
+          form_title_edit: '✎ Eintrag bearbeiten',
+          btn_load_sample: '3 Beispiele laden',
+          btn_clear_all: 'Alles löschen',
+          label_name: 'Dienstname',
+          ph_name: 'z.B. Adobe CC / Netflix / AWS',
+          label_amount: 'Betrag & Währung',
+          label_cycle: 'Abrechnungszyklus',
+          cycle_monthly: 'Monatlich',
+          cycle_yearly: 'Jährlich',
+          cycle_quarterly: 'Vierteljährlich (3 Mt.)',
+          cycle_weekly: 'Wöchentlich',
+          cycle_biennial: 'Zweijährlich (2 J.)',
+          cycle_onetime: 'Einmalig',
+          label_status: 'Status',
+          status_active: 'Aktiv',
+          status_cancel_soon: 'Bald kündigen',
+          status_paused: 'Pausiert',
+          status_canceled: 'Gekündigt',
+          btn_add: 'Zur Liste hinzufügen',
+          btn_update: 'Änderungen speichern',
+          btn_cancel_edit: 'Abbrechen',
+          details_summary: '▼ Weitere Optionen (Geschäftlich/Privat, Kategorie, Zahlung, Steuer-Notiz, Verlängerung, Kurs)',
+          label_type: 'Typ (Geschäftlich / Privat)',
+          type_personal: 'Privat',
+          type_business: 'Geschäftlich / Steuer',
+          label_category: 'Kategorie',
+          cat_saas: 'SaaS / Produktivität',
+          cat_ai: 'KI / Entwicklung',
+          cat_ent: 'Unterhaltung',
+          cat_cloud: 'Hosting / Cloud',
+          cat_util: 'Telekom / Energie',
+          cat_other: 'Sonstiges',
+          label_payment: 'Zahlungsmethode',
+          ph_payment: 'Visa / PayPal / App Store',
+          label_tax_note: 'Steuer / Notiz',
+          ph_tax_note: 'z.B. MwSt. 19% / Rechnung',
+          label_next_date: 'Nächste Verlängerung',
+          label_fx_rate: 'Manueller Kurs (1 Fremd = Basis)',
+          ph_fx_rate: 'Leer = Zwischensumme',
+          label_auto_renew: 'Auto-Verlängerung',
+          auto_renew_on: 'AN (Auto-Abbuchung)',
+          list_heading: 'Liste der Abos & Fixkosten',
+          sort_label: 'Sortieren:',
+          sort_amount: 'Höchster Betrag',
+          sort_date: 'Nächste Fälligkeit',
+          chart_heading: 'Kategorien-Übersicht (Monatlich Aktiv)',
+          export_heading: 'Export, Backup, Drucken & Teilen',
+          btn_csv: 'CSV exportieren (UTF-8)',
+          btn_export_json: 'JSON-Backup',
+          btn_import_json: 'JSON importieren',
+          btn_print: 'A4 drucken / PDF',
+          btn_copy_result: 'Zusammenfassung kopieren',
+          btn_share_result: 'Teilen',
+          result_disclaimer: '[Haftungsausschluss] Alle Werte sind Schätzungen auf Basis Ihrer Eingaben.',
+          print_checked_date: 'Prüfdatum:',
+          print_signature: 'Unterschrift:',
+          seo_h2_about: 'Kostenloser Abo-Tracker ohne Bankverbindung',
+          seo_p_about: 'Ein privates <strong>free subscription tracker no bank link</strong> und <strong>private subscription audit tool local storage</strong> Tool ohne Login.',
+          seo_h3_logic: '5-Jahres-Einsparrechner',
+          seo_p_logic: 'Automatische Umrechnung (<strong>recurring cost calculator annual savings</strong>) inkl. Trennung von Geschäfts- und Privatkosten.',
+          seo_h3_privacy: 'LocalStorage, CSV & .ics-Erinnerungen',
+          seo_p_privacy: 'UTF-8 CSV-Export und .ics-Kalenderdateien komplett ohne externe APIs.',
+          faq_heading: 'Häufige Fragen (FAQ)',
+          faq_q1: 'Ist das Tool wirklich kostenlos und ohne Konto?',
+          faq_a1: 'Ja, alles wird lokal im Browser-LocalStorage gespeichert.',
+          faq_q2: 'Wie werden Fremdwährungen berechnet?',
+          faq_a2: 'Geben Sie einen manuellen Kurs ein oder lassen Sie das Feld leer für Zwischensummen.',
+          faq_q3: 'Kann ich meine Daten übertragen?',
+          faq_a3: 'Über JSON-Export/Import (Zusammenführen oder Ersetzen).',
+          faq_q4: 'Wie vermeide ich vergessene Probeabos?',
+          faq_a4: 'Warnung bei 7/30 Tagen und .ics-Kalendererinnerung.',
+          bookmark_hint: '💡 Lesezeichen setzen (Strg+D) für Ihr monatliches Fixkosten-Audit.',
+          privacy_link: 'Datenschutz',
+          footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Nur zu Schätzzwecken.',
+          btn_undo: 'Rückgängig',
+          empty_list: 'Noch keine Einträge. Fügen Sie einen hinzu oder laden Sie 3 Beispiele.',
+          empty_chart: 'Fügen Sie aktive Einträge hinzu, um das Diagramm zu sehen.',
+          lbl_monthly_short: 'Monatlich',
+          lbl_yearly_short: 'Jährlich',
+          lbl_onetime_short: 'Einmalig',
+          lbl_active_count: 'Aktiv',
+          lbl_canceled_count: 'Gekündigt',
+          lbl_3y_cum: '3-Jahres-Summe',
+          lbl_5y_save: '5-J.-Ersparnis',
+          lbl_items: 'Einträge',
+          btn_edit: 'Bearbeiten',
+          btn_del: 'Löschen',
+          btn_ics: '.ics',
+          row_more: 'Details / Zahlung / Notiz',
+          confirm_clear: 'Alle Daten löschen? (Direkt danach rückgängig machbar.)',
+          confirm_import_mode: 'JSON-Importmodus:\nOK = Zusammenführen (Merge)\nAbbrechen = Ersetzen (Replace)',
+          msg_cleared: 'Alle Daten gelöscht.',
+          msg_deleted: 'Eintrag gelöscht.',
+          msg_copied: 'Zusammenfassung kopiert!',
+          msg_shared: 'Link kopiert!',
+          msg_sample_loaded: '3 Beispiele geladen.',
+          msg_imported: 'JSON-Backup importiert.',
+          msg_invalid_json: 'Ungültige JSON-Datei.',
+          fx_warn_prefix: 'Fremdwährungen ohne Kurs (Zwischensummen): ',
+          badge_due_7: 'Fällig in 7 Tagen',
+          badge_due_30: 'Fällig in 30 Tagen',
+          badge_trial: 'Testphase endet bald'
+        }
+      };
+
+      const CURRENCY_SYMBOLS = { JPY: '¥', USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$' };
+      let items = [];
+      let lastBackupForUndo = null;
+      let undoTimer = null;
+      let currentSort = 'amount_desc';
+      let currentLang = 'ja';
+      let settings = { lang: 'auto', baseCurrency: 'JPY' };
+
+      // Safe LocalStorage Helpers
+      function safeLoad(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSave(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Ignore quota/incognito errors safely
+        }
+      }
+
+      function t(key) {
+        const dict = translations[currentLang] || translations.en;
+        return dict[key] !== undefined ? dict[key] : (translations.en[key] || key);
+      }
+
+      function resolveAutoLang() {
+        const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+        return translations[nav] ? nav : 'en';
+      }
+
+      function updateLanguage(selected) {
+        settings.lang = selected;
+        safeSave(SETTINGS_KEY, settings);
+        currentLang = selected === 'auto' ? resolveAutoLang() : (translations[selected] ? selected : 'en');
+        document.documentElement.lang = currentLang;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          const val = t(k);
+          if (val.indexOf('<') !== -1) el.innerHTML = val;
+          else el.textContent = val;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+        });
+        const editId = document.getElementById('editId').value;
+        document.getElementById('formTitle').textContent = editId ? t('form_title_edit') : t('form_title');
+        document.getElementById('submitBtn').textContent = editId ? t('btn_update') : t('btn_add');
+        renderAll();
+      }
+
+      function fmtMoney(num, curr) {
+        const c = curr || settings.baseCurrency;
+        const sym = CURRENCY_SYMBOLS[c] || (c + ' ');
+        const val = Number.isFinite(num) ? num : 0;
+        const decimals = c === 'JPY' ? 0 : 2;
+        return sym + val.toLocaleString(currentLang === 'ja' ? 'ja-JP' : 'en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function getCycleMonthlyFactor(cycle) {
+        switch (cycle) {
+          case 'weekly': return 52 / 12;
+          case 'monthly': return 1;
+          case 'quarterly': return 1 / 3;
+          case 'yearly': return 1 / 12;
+          case 'biennial': return 1 / 24;
+          case 'onetime': return 0;
+          default: return 1;
+        }
+      }
+
+      function getCycleLabel(cycle) {
+        return t('cycle_' + cycle) || cycle;
+      }
+
+      function getStatusLabel(status) {
+        return t('status_' + status) || status;
+      }
+
+      function getCategoryLabel(cat) {
+        const map = { SaaS: 'cat_saas', AI: 'cat_ai', Entertainment: 'cat_ent', Cloud: 'cat_cloud', Utilities: 'cat_util', Other: 'cat_other' };
+        return t(map[cat] || 'cat_other');
+      }
+
+      function getConvertedBaseAmount(item) {
+        const amt = Number(item.amount) || 0;
+        if (item.currency === settings.baseCurrency) return amt;
+        const rate = Number(item.fxRate) || 0;
+        if (rate > 0) return amt * rate;
+        return null; // Unconverted foreign currency
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        if (isNaN(target.getTime())) return null;
+        return Math.ceil((target - today) / 86400000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      function showToast(msg, allowUndo) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        const undoBtn = document.getElementById('toastUndoBtn');
+        undoBtn.style.display = allowUndo ? 'inline-block' : 'none';
+        toast.classList.add('show');
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(() => toast.classList.remove('show'), 6000);
+      }
+
+      function saveItems() {
+        safeSave(STORAGE_KEY, items);
+      }
+
+      function renderAll() {
+        let activeMonthly = 0, activeAnnual = 0, oneTimeTotal = 0;
+        let cancelSoonAnnual = 0, savedThisYear = 0;
+        let bizMonthly = 0, bizAnnual = 0, personalMonthly = 0, personalAnnual = 0;
+        let activeCount = 0, canceledCount = 0;
+        const catTotals = {};
+        const fxMissing = {};
+        const alertItems = [];
+
+        items.forEach(item => {
+          const baseAmt = getConvertedBaseAmount(item);
+          const isOneTime = item.cycle === 'onetime';
+          const mFactor = getCycleMonthlyFactor(item.cycle);
+          const dLeft = daysUntil(item.nextDate);
+
+          if ((item.status === 'active' || item.status === 'cancel_soon') && dLeft !== null && dLeft >= 0 && dLeft <= 30) {
+            const isTrial = Number(item.amount) === 0;
+            if (isTrial || dLeft <= 7 || dLeft <= 30) {
+              alertItems.push({ item, dLeft, isTrial });
+            }
+          }
+
+          if (baseAmt === null) {
+            if (item.status === 'active' || item.status === 'cancel_soon') {
+              const mForeign = isOneTime ? 0 : (Number(item.amount) || 0) * mFactor;
+              fxMissing[item.currency] = (fxMissing[item.currency] || 0) + (isOneTime ? Number(item.amount) || 0 : mForeign);
+            }
+            return;
+          }
+
+          const monthly = isOneTime ? 0 : baseAmt * mFactor;
+          const annual = monthly * 12;
+
+          if (item.status === 'active') {
+            activeCount++;
+            if (isOneTime) oneTimeTotal += baseAmt;
+            else {
+              activeMonthly += monthly;
+              activeAnnual += annual;
+              catTotals[item.category] = (catTotals[item.category] || 0) + monthly;
+              if (item.type === 'business') { bizMonthly += monthly; bizAnnual += annual; }
+              else { personalMonthly += monthly; personalAnnual += annual; }
+            }
+          } else if (item.status === 'cancel_soon') {
+            activeCount++;
+            if (isOneTime) oneTimeTotal += baseAmt;
+            else {
+              activeMonthly += monthly;
+              activeAnnual += annual;
+              cancelSoonAnnual += annual;
+              catTotals[item.category] = (catTotals[item.category] || 0) + monthly;
+              if (item.type === 'business') { bizMonthly += monthly; bizAnnual += annual; }
+              else { personalMonthly += monthly; personalAnnual += annual; }
+            }
+          } else if (item.status === 'canceled') {
+            canceledCount++;
+            if (!isOneTime) savedThisYear += annual;
+          }
+        });
+
+        // Update KPIs
+        document.getElementById('kpiMonthly').textContent = fmtMoney(activeMonthly);
+        document.getElementById('kpiOneTimeSub').textContent = `${t('lbl_onetime_short')}: ${fmtMoney(oneTimeTotal)}`;
+        document.getElementById('kpiAnnual').textContent = fmtMoney(activeAnnual);
+        document.getElementById('kpiActiveCount').textContent = `${t('lbl_active_count')}: ${activeCount}${t('lbl_items')}`;
+        document.getElementById('kpi5Y').textContent = fmtMoney(activeAnnual * 5);
+        document.getElementById('kpi3YSub').textContent = `${t('lbl_3y_cum')}: ${fmtMoney(activeAnnual * 3)}`;
+        document.getElementById('kpiCancelAnnual').textContent = fmtMoney(cancelSoonAnnual);
+        document.getElementById('kpiCancel5Y').textContent = `${t('lbl_5y_save')}: ${fmtMoney(cancelSoonAnnual * 5)}`;
+        document.getElementById('kpiSavedYear').textContent = fmtMoney(savedThisYear);
+        document.getElementById('kpiCanceledCount').textContent = `${t('lbl_canceled_count')}: ${canceledCount}${t('lbl_items')}`;
+        document.getElementById('kpiBizAnnual').textContent = fmtMoney(bizAnnual);
+        document.getElementById('kpiBizMonthly').textContent = `${t('lbl_monthly_short')}: ${fmtMoney(bizMonthly)}`;
+        document.getElementById('kpiPersonalAnnual').textContent = fmtMoney(personalAnnual);
+        document.getElementById('kpiPersonalMonthly').textContent = `${t('lbl_monthly_short')}: ${fmtMoney(personalMonthly)}`;
+
+        // Foreign Currency Missing Rate Banner
+        const fxBox = document.getElementById('fxWarning');
+        const fxKeys = Object.keys(fxMissing);
+        if (fxKeys.length > 0) {
+          fxBox.textContent = t('fx_warn_prefix') + fxKeys.map(c => `${c}: ${fmtMoney(fxMissing[c], c)}`).join(' / ');
+          fxBox.classList.add('show');
+        } else {
+          fxBox.classList.remove('show');
+        }
+
+        // Renewal Alerts Box
+        const alertBox = document.getElementById('renewalAlerts');
+        const alertListEl = document.getElementById('renewalAlertsList');
+        if (alertItems.length > 0) {
+          alertItems.sort((a, b) => a.dLeft - b.dLeft);
+          alertListEl.innerHTML = alertItems.map(a => {
+            const cls = a.isTrial ? 'trial' : (a.dLeft <= 7 ? 'urgent' : 'soon');
+            const label = a.isTrial ? t('badge_trial') : (a.dLeft <= 7 ? t('badge_due_7') : t('badge_due_30'));
+            return `<div class="alert-item">
+              <span><span class="alert-badge ${cls}">${label}</span> <strong>${escapeHtml(a.item.name)}</strong> (${a.item.nextDate})</span>
+              <span>${fmtMoney(a.item.amount, a.item.currency)} / ${a.dLeft}d</span>
+            </div>`;
+          }).join('');
+          alertBox.classList.add('has-alerts');
+        } else {
+          alertBox.classList.remove('has-alerts');
+        }
+
+        // Sort & Render List
+        const sorted = [...items].sort((a, b) => {
+          if (currentSort === 'date_asc') {
+            const da = a.nextDate || '9999-12-31';
+            const db = b.nextDate || '9999-12-31';
+            return da.localeCompare(db);
+          }
+          const va = (getConvertedBaseAmount(a) ?? 0) * (a.cycle === 'onetime' ? 0 : getCycleMonthlyFactor(a.cycle));
+          const vb = (getConvertedBaseAmount(b) ?? 0) * (b.cycle === 'onetime' ? 0 : getCycleMonthlyFactor(b.cycle));
+          return vb - va;
+        });
+
+        const listEl = document.getElementById('subList');
+        if (sorted.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:14px;">${escapeHtml(t('empty_list'))}</div>`;
+        } else {
+          listEl.innerHTML = sorted.map(item => {
+            const baseAmt = getConvertedBaseAmount(item);
+            const isOneTime = item.cycle === 'onetime';
+            const monthlyBase = baseAmt !== null && !isOneTime ? baseAmt * getCycleMonthlyFactor(item.cycle) : null;
+            const annualBase = monthlyBase !== null ? monthlyBase * 12 : null;
+            const dLeft = daysUntil(item.nextDate);
+            const isUrgent = (item.status === 'active' || item.status === 'cancel_soon') && dLeft !== null && dLeft >= 0 && dLeft <= 7;
+            const isTrial = isUrgent && Number(item.amount) === 0;
+
+            return `<div class="sub-row status-${item.status} ${isUrgent ? 'is-urgent' : ''}">
+              <div class="sub-row-main">
+                <div class="sub-title-col">
+                  <div class="sub-name-line">
+                    <span class="sub-name">${escapeHtml(item.name)}</span>
+                    <span class="badge ${item.type === 'business' ? 'badge-biz' : 'badge-personal'}">${item.type === 'business' ? t('type_business') : t('type_personal')}</span>
+                    <span class="badge badge-cat">${escapeHtml(getCategoryLabel(item.category))}</span>
+                    <span class="badge badge-cycle">${escapeHtml(getCycleLabel(item.cycle))}</span>
+                    ${isTrial ? `<span class="badge badge-trial">${t('badge_trial')}</span>` : (isUrgent && item.autoRenew ? `<span class="badge badge-urgent">${t('badge_due_7')}</span>` : '')}
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);">
+                    ${fmtMoney(item.amount, item.currency)} ${item.nextDate ? `• ${item.nextDate}` : ''} ${item.payment ? `• ${escapeHtml(item.payment)}` : ''}
+                  </div>
+                </div>
+                <div class="sub-costs">
+                  <div class="cost-block">
+                    <span>${t('lbl_monthly_short')}</span>
+                    <strong>${isOneTime ? '-' : (monthlyBase !== null ? fmtMoney(monthlyBase) : fmtMoney(item.amount, item.currency))}</strong>
+                  </div>
+                  <div class="cost-block">
+                    <span>${t('lbl_yearly_short')}</span>
+                    <strong>${isOneTime ? fmtMoney(baseAmt ?? item.amount, baseAmt !== null ? settings.baseCurrency : item.currency) : (annualBase !== null ? fmtMoney(annualBase) : '-')}</strong>
+                  </div>
+                </div>
+                <div class="sub-actions">
+                  <select class="status-select-inline" data-id="${item.id}" aria-label="Status">
+                    <option value="active" ${item.status === 'active' ? 'selected' : ''}>${t('status_active')}</option>
+                    <option value="cancel_soon" ${item.status === 'cancel_soon' ? 'selected' : ''}>${t('status_cancel_soon')}</option>
+                    <option value="paused" ${item.status === 'paused' ? 'selected' : ''}>${t('status_paused')}</option>
+                    <option value="canceled" ${item.status === 'canceled' ? 'selected' : ''}>${t('status_canceled')}</option>
+                  </select>
+                  ${item.nextDate ? `<button type="button" class="btn btn-sm btn-ics" data-id="${item.id}" title="Add 3-day reminder to Calendar">📅 ${t('btn_ics')}</button>` : ''}
+                  <button type="button" class="btn btn-sm btn-edit" data-id="${item.id}">${t('btn_edit')}</button>
+                  <button type="button" class="btn btn-sm btn-danger-outline btn-del" data-id="${item.id}">${t('btn_del')}</button>
+                </div>
+              </div>
+              <details class="row-details">
+                <summary>${t('row_more')}</summary>
+                <div class="row-meta-grid">
+                  <div><strong>${t('label_payment')}:</strong> ${escapeHtml(item.payment || '-')}</div>
+                  <div><strong>${t('label_tax_note')}:</strong> ${escapeHtml(item.taxNote || '-')}</div>
+                  <div><strong>${t('label_auto_renew')}:</strong> ${item.autoRenew ? 'ON' : 'OFF'}</div>
+                  <div><strong>${t('label_fx_rate')}:</strong> ${item.fxRate > 0 ? item.fxRate : '-'}</div>
+                </div>
+              </details>
+            </div>`;
+          }).join('');
+        }
+
+        // Pure CSS Category Bar Chart
+        const chartEl = document.getElementById('categoryChart');
+        const totalForChart = Object.values(catTotals).reduce((a, b) => a + b, 0);
+        if (totalForChart <= 0) {
+          chartEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${escapeHtml(t('empty_chart'))}</div>`;
+        } else {
+          const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+          chartEl.innerHTML = entries.map(([cat, val]) => {
+            const pct = Math.min(100, (val / totalForChart) * 100);
+            return `<div class="chart-row">
+              <div class="chart-label-line">
+                <span>${escapeHtml(getCategoryLabel(cat))}</span>
+                <span>${fmtMoney(val)} (${pct.toFixed(1)}%)</span>
+              </div>
+              <div class="chart-track"><div class="chart-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+            </div>`;
+          }).join('');
+        }
+
+        // Print Meta
+        document.getElementById('printMeta').textContent = `Base Currency: ${settings.baseCurrency} | Generated: ${new Date().toLocaleDateString()} | Items: ${items.length}`;
+      }
+
+      // Download .ics Calendar Reminder (3 days before nextDate)
+      function downloadIcs(item) {
+        if (!item.nextDate) return;
+        const target = new Date(item.nextDate + 'T09:00:00');
+        target.setDate(target.getDate() - 3);
+        const pad = n => String(n).padStart(2, '0');
+        const dtStart = `${target.getFullYear()}${pad(target.getMonth() + 1)}${pad(target.getDate())}T090000`;
+        const dtEnd = `${target.getFullYear()}${pad(target.getMonth() + 1)}${pad(target.getDate())}T093000`;
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//QuickSubAudit//EN',
+          'BEGIN:VEVENT',
+          `UID:${item.id}@quicksubaudit.local`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          `SUMMARY:Subscription Renewal Reminder: ${item.name}`,
+          `DESCRIPTION:Amount: ${item.amount} ${item.currency} | Renewal Date: ${item.nextDate} | Auto-renew: ${item.autoRenew ? 'ON' : 'OFF'} | Note: ${item.taxNote || ''}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `reminder-${item.name.replace(/[^a-zA-Z0-9]/g, '_')}.ics`;
+        a.click();
+        URL.revokeObjectURL(url);
+        triggerExportAdHook('ics_download');
+      }
+
+      // Form Submit (Add / Edit)
+      document.getElementById('subForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('editId').value;
+        const amtRaw = parseFloat(document.getElementById('subAmount').value);
+        const fxRaw = parseFloat(document.getElementById('subFxRate').value);
+        const entry = {
+          id: editId || ('sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          name: document.getElementById('subName').value.trim(),
+          amount: Number.isFinite(amtRaw) && amtRaw >= 0 ? amtRaw : 0,
+          currency: document.getElementById('subCurrency').value,
+          cycle: document.getElementById('subCycle').value,
+          status: document.getElementById('subStatus').value,
+          type: document.getElementById('subType').value,
+          category: document.getElementById('subCategory').value,
+          payment: document.getElementById('subPayment').value.trim(),
+          taxNote: document.getElementById('subTaxNote').value.trim(),
+          nextDate: document.getElementById('subNextDate').value,
+          fxRate: Number.isFinite(fxRaw) && fxRaw > 0 ? fxRaw : 0,
+          autoRenew: document.getElementById('subAutoRenew').checked
+        };
+        if (editId) {
+          const idx = items.findIndex(i => i.id === editId);
+          if (idx !== -1) items[idx] = entry;
+          resetForm();
+        } else {
+          items.push(entry);
+          document.getElementById('subName').value = '';
+          document.getElementById('subAmount').value = '0';
+        }
+        saveItems();
+        renderAll();
+      });
+
+      function resetForm() {
+        document.getElementById('editId').value = '';
+        document.getElementById('subForm').reset();
+        document.getElementById('subCurrency').value = settings.baseCurrency;
+        document.getElementById('subAmount').value = '0';
+        document.getElementById('subFxRate').value = '0';
+        document.getElementById('subAutoRenew').checked = true;
+        document.getElementById('formTitle').textContent = t('form_title');
+        document.getElementById('submitBtn').textContent = t('btn_add');
+        document.getElementById('cancelEditWrap').style.display = 'none';
+      }
+
+      document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+      // List Delegation (Status, Edit, Delete, .ics)
+      document.getElementById('subList').addEventListener('change', e => {
+        if (e.target.classList.contains('status-select-inline')) {
+          const id = e.target.getAttribute('data-id');
+          const found = items.find(i => i.id === id);
+          if (found) { found.status = e.target.value; saveItems(); renderAll(); }
+        }
+      });
+      document.getElementById('subList').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const found = items.find(i => i.id === id);
+        if (!found) return;
+        if (btn.classList.contains('btn-del')) {
+          lastBackupForUndo = JSON.parse(JSON.stringify(items));
+          items = items.filter(i => i.id !== id);
+          saveItems(); renderAll();
+          showToast(t('msg_deleted'), true);
+        } else if (btn.classList.contains('btn-edit')) {
+          document.getElementById('editId').value = found.id;
+          document.getElementById('subName').value = found.name;
+          document.getElementById('subAmount').value = found.amount;
+          document.getElementById('subCurrency').value = found.currency;
+          document.getElementById('subCycle').value = found.cycle;
+          document.getElementById('subStatus').value = found.status;
+          document.getElementById('subType').value = found.type;
+          document.getElementById('subCategory').value = found.category;
+          document.getElementById('subPayment').value = found.payment || '';
+          document.getElementById('subTaxNote').value = found.taxNote || '';
+          document.getElementById('subNextDate').value = found.nextDate || '';
+          document.getElementById('subFxRate').value = found.fxRate || 0;
+          document.getElementById('subAutoRenew').checked = !!found.autoRenew;
+          document.getElementById('formMoreDetails').open = true;
+          document.getElementById('formTitle').textContent = t('form_title_edit');
+          document.getElementById('submitBtn').textContent = t('btn_update');
+          document.getElementById('cancelEditWrap').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (btn.classList.contains('btn-ics')) {
+          downloadIcs(found);
+        }
+      });
+
+      // Undo Handler
+      document.getElementById('toastUndoBtn').addEventListener('click', () => {
+        if (lastBackupForUndo) {
+          items = lastBackupForUndo;
+          lastBackupForUndo = null;
+          saveItems(); renderAll();
+          document.getElementById('toast').classList.remove('show');
+        }
+      });
+
+      // Focus select-all & NaN guard on numeric inputs
+      document.querySelectorAll('.num-input').forEach(inp => {
+        inp.addEventListener('focus', () => inp.select());
+        inp.addEventListener('blur', () => {
+          const v = parseFloat(inp.value);
+          if (!Number.isFinite(v) || v < 0) inp.value = '0';
+        });
+      });
+
+      // Sort Buttons
+      document.getElementById('sortAmountBtn').addEventListener('click', () => { currentSort = 'amount_desc'; renderAll(); });
+      document.getElementById('sortDateBtn').addEventListener('click', () => { currentSort = 'date_asc'; renderAll(); });
+
+      // Load Sample Data (3 items)
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        const soon = new Date(); soon.setDate(soon.getDate() + 5);
+        const pad = n => String(n).padStart(2, '0');
+        const dStr = `${soon.getFullYear()}-${pad(soon.getMonth() + 1)}-${pad(soon.getDate())}`;
+        const c = settings.baseCurrency;
+        const m = c === 'JPY' ? 150 : 1;
+        items.push(
+          { id: 'smp_1_' + Date.now(), name: 'Adobe Creative Cloud', amount: 60 * m, currency: c, cycle: 'monthly', status: 'active', type: 'business', category: 'SaaS', payment: 'Business Card', taxNote: 'Tax Deductible', nextDate: dStr, fxRate: 0, autoRenew: true },
+          { id: 'smp_2_' + Date.now(), name: 'Netflix Standard', amount: 15 * m, currency: c, cycle: 'monthly', status: 'cancel_soon', type: 'personal', category: 'Entertainment', payment: 'Visa', taxNote: '', nextDate: dStr, fxRate: 0, autoRenew: true },
+          { id: 'smp_3_' + Date.now(), name: 'Domain & Cloud Backup', amount: 120 * m, currency: c, cycle: 'yearly', status: 'active', type: 'business', category: 'Cloud', payment: 'PayPal', taxNote: 'Annual Renewal', nextDate: '', fxRate: 0, autoRenew: false }
+        );
+        saveItems(); renderAll();
+        showToast(t('msg_sample_loaded'), false);
+      });
+
+      // Clear All Data with Confirm + Undo
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (items.length === 0) return;
+        if (!confirm(t('confirm_clear'))) return;
+        lastBackupForUndo = JSON.parse(JSON.stringify(items));
+        items = [];
+        saveItems(); renderAll();
+        showToast(t('msg_cleared'), true);
+      });
+
+      // Export CSV (UTF-8 with BOM)
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const headers = ['Name', 'Amount', 'Currency', 'Cycle', 'Status', 'Type', 'Category', 'Payment', 'Tax/Note', 'Next Renewal', 'Auto-renew', 'Manual FX Rate', 'Monthly (Base)', 'Annual (Base)'];
+        const rows = items.map(i => {
+          const baseAmt = getConvertedBaseAmount(i);
+          const m = baseAmt !== null && i.cycle !== 'onetime' ? (baseAmt * getCycleMonthlyFactor(i.cycle)).toFixed(2) : '';
+          const a = m !== '' ? (parseFloat(m) * 12).toFixed(2) : '';
+          return [i.name, i.amount, i.currency, i.cycle, i.status, i.type, i.category, i.payment, i.taxNote, i.nextDate, i.autoRenew ? 'ON' : 'OFF', i.fxRate || '', m, a]
+            .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
+        });
+        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `subscription-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        triggerExportAdHook('csv_export');
+      });
+
+      // Export JSON Backup
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({ app: 'QuickSubAudit', version: '2.1', baseCurrency: settings.baseCurrency, items }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `subscription-audit-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        triggerExportAdHook('json_export');
+      });
+
+      // Import JSON (Merge or Replace)
+      document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('importJsonFile').click());
+      document.getElementById('importJsonFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+            if (!arr) throw new Error('Invalid format');
+            const merge = confirm(t('confirm_import_mode'));
+            if (merge) items = items.concat(arr);
+            else items = arr;
+            saveItems(); renderAll();
+            showToast(t('msg_imported'), false);
+          } catch (err) {
+            alert(t('msg_invalid_json'));
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Print / PDF
+      document.getElementById('printBtn').addEventListener('click', () => {
+        triggerExportAdHook('print_pdf');
+        window.print();
+      });
+
+      // Copy Summary
+      document.getElementById('copyResultBtn').addEventListener('click', () => {
+        const text = `${t('app_title')}\n${t('kpi_monthly')}: ${document.getElementById('kpiMonthly').textContent}\n${t('kpi_annual')}: ${document.getElementById('kpiAnnual').textContent}\n${t('kpi_cancel_impact')}: ${document.getElementById('kpiCancelAnnual').textContent}\n${t('kpi_saved_year')}: ${document.getElementById('kpiSavedYear').textContent}\n${location.href}`;
+        navigator.clipboard?.writeText(text).then(() => showToast(t('msg_copied'), false));
+        triggerExportAdHook('copy_result');
+      });
+
+      // Share Tool (Web Share API + Clipboard Fallback)
+      function shareTool() {
+        const data = { title: t('app_title'), text: t('privacy_badge'), url: location.href };
+        if (navigator.share) {
+          navigator.share(data).catch(() => {});
+        } else {
+          navigator.clipboard?.writeText(location.href).then(() => showToast(t('msg_shared'), false));
+        }
+      }
+      document.getElementById('shareHeaderBtn').addEventListener('click', shareTool);
+      document.getElementById('shareResultBtn').addEventListener('click', shareTool);
+
+      // Language & Currency Selectors
+      document.getElementById('langSelect').addEventListener('change', e => updateLanguage(e.target.value));
+      document.getElementById('baseCurrencySelect').addEventListener('change', e => {
+        settings.baseCurrency = e.target.value;
+        safeSave(SETTINGS_KEY, settings);
+        renderAll();
+      });
+
+      // Boot
+      items = safeLoad(STORAGE_KEY, []);
+      settings = Object.assign(settings, safeLoad(SETTINGS_KEY, {}));
+      document.getElementById('langSelect').value = settings.lang;
+      document.getElementById('baseCurrencySelect').value = settings.baseCurrency;
+      document.getElementById('subCurrency').value = settings.baseCurrency;
+      updateLanguage(settings.lang);
+    })();
+  </script>
+</body>
+</html>
