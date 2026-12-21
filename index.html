@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>クイック固定費＆サブスク監査ツール｜登録不要・ブラウザ完結 | Quick Subscription &amp; Cost Audit</title>
   <meta name="description" content="銀行口座連携・登録不要の無料サブスク管理＆固定費計算ツール。月額・年額・3年/5年累計、事業経費と個人支出の分離、解約節約額シミュレーション、CSV出力・.icsリマインダーに対応。Free subscription tracker no bank link with 100% local storage.">
-  <!-- Google AdSense Verification Script (Uncomment or activate when approved)
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
-  -->
   <style>
     :root {
       --bg: #f4f6f9;
@@ -67,17 +65,14 @@
       padding: 12px 16px 40px;
     }
 
-    /* AdSense Slot (Strictly hidden before approval, no dummy banner) */
+    /* AdSense Slot (No fixed min-height to prevent blank space during review) */
     .ad-slot {
-      display: none;
+      display: block;
       width: 100%;
       max-width: 100%;
       margin: 16px 0;
       text-align: center;
       overflow: hidden;
-    }
-    .ad-slot.ad-active {
-      display: block;
     }
 
     /* Non-blocking Disclaimer Banner */
@@ -802,8 +797,16 @@
       <div class="print-only" id="printMeta" style="margin-top:8px;font-size:12px;"></div>
     </header>
 
-    <!-- AdSense Top Slot (Hidden until approved) -->
-    <div class="ad-slot" id="ad-slot-top"></div>
+    <!-- AdSense Top Slot -->
+    <div class="ad-slot" id="ad-slot-top">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="6346072913"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
 
     <main>
       <!-- Renewal & Trial Alert Banner -->
@@ -1023,8 +1026,16 @@
         </div>
       </div>
 
-      <!-- AdSense Middle Slot (Hidden until approved) -->
-      <div class="ad-slot" id="ad-slot-mid"></div>
+      <!-- AdSense Middle Slot -->
+      <div class="ad-slot" id="ad-slot-mid">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8713063737815422"
+             data-ad-slot="8178029333"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
 
       <!-- SEO Rich Content & FAQ Section -->
       <article class="card seo-article">
@@ -1071,7 +1082,7 @@
   <!-- Footer -->
   <footer class="app-footer">
     <div class="footer-links">
-      <a href="privacy.html" data-i18n="privacy_link">プライバシーポリシー</a>
+      <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー</a>
       <span aria-hidden="true">|</span>
       <a href="mailto:kasimayu@orion.ocn.ne.jp">kasimayu@orion.ocn.ne.jp</a>
     </div>
@@ -1079,8 +1090,7 @@
       &copy; 2026 クイック固定費＆サブスク監査ツール / Quick Subscription &amp; Cost Audit — 本ツールは概算計算ツールです。利用に伴う損害等について開発者は一切の責任を負いません。
     </p>
   </footer>
-
-  <!-- Undo Toast -->
+<!-- Undo Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span id="toastMsg"></span>
     <button type="button" id="toastUndoBtn" style="display:none;" data-i18n="btn_undo">元に戻す</button>
@@ -1572,8 +1582,8 @@
           badge_due_7: '7일 이내 자동결제',
           badge_due_30: '30일 이내 갱신',
           badge_trial: '체험 종료 임박'
-        }
-,es: {
+        },
+        es: {
           top_disclaimer: 'Solo para fines de estimación. Verifique impuestos, contabilidad y contratos con un profesional. Todos los datos permanecen en su navegador.',
           app_title: 'Auditoría Rápida de Suscripciones y Costos Fijos｜Sin Registro',
           privacy_badge: '100% Procesamiento Local — Sus datos nunca salen del navegador',
@@ -1689,7 +1699,8 @@
           badge_due_7: 'Cobro en 7 días',
           badge_due_30: 'Vence en 30 días',
           badge_trial: 'Fin de prueba próximo'
-        },
+        }
+,
         pt: {
           top_disclaimer: 'Apenas para estimativa. Verifique impostos, contabilidade e contratos com um profissional. Os dados ficam apenas no seu navegador.',
           app_title: 'Auditoria Rápida de Assinaturas e Custos Fixos｜Sem Cadastro',
