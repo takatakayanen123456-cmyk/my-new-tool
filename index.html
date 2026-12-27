@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>クイック固定費＆サブスク監査ツール｜登録不要・ブラウザ完結 | Quick Subscription &amp; Cost Audit</title>
-  <meta name="description" content="銀行口座連携・登録不要の無料サブスク管理＆固定費計算ツール。月額・年額・3年/5年累計、事業経費と個人支出の分離、解約節約額シミュレーション、CSV出力・.icsリマインダーに対応。Free subscription tracker no bank link with 100% local storage.">
+  <meta name="description" content="銀行口座連携・登録不要で使える無料のサブスク管理＆固定費計算ツール。月額・年額・3年/5年累計、事業経費と個人支出の分離、解約節約額シミュレーション、CSV出力・.icsリマインダーに対応し、データはすべてブラウザ内に安全に保存されます。">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
   <style>
     :root {
@@ -310,7 +310,7 @@
       display: block;
     }
 
-    /* Toolbar */
+    /* Card */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -379,7 +379,8 @@
       min-width: 0;
     }
     .amount-group select {
-      width: 88px;
+      min-width: 88px;
+      width: auto;
       flex-shrink: 0;
     }
 
@@ -421,7 +422,7 @@
       cursor: pointer;
     }
 
-    /* Subscription List Table / Cards */
+    /* Subscription List */
     .list-header-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1041,17 +1042,17 @@
       <article class="card seo-article">
         <h2 data-i18n="seo_h2_about">登録不要・口座連携なしのサブスク管理＆固定費計算ツールとは？</h2>
         <p data-i18n="seo_p_about">
-          本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いて0秒で使える無料の<strong>サブスク 管理 無料 登録不要 ブラウザ</strong>完結型アプリ（<em>free subscription tracker no bank link</em>）です。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる<strong>固定費 一覧 計算 オフライン</strong>環境をLocalStorageで実現しています。
+          本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いてすぐに使える無料のブラウザ完結型サブスク管理＆固定費計算アプリです。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる安全な環境を、お使いのブラウザ内のLocalStorageだけで実現しています。
         </p>
 
         <h3 data-i18n="seo_h3_logic">計算ロジック・5年節約シミュレーターの仕組み</h3>
         <p data-i18n="seo_p_logic">
-          登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算する<strong>サブスク 年額 計算 節約 シミュレーター</strong>（<em>recurring cost calculator annual savings</em> / <em>cancel subscription savings calculator 5 year</em>）を搭載。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けた<strong>SaaS 費用 管理 シンプル ツール</strong>（<em>saas spend calculator small business free</em>）としても活躍します。
+          登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算し、解約した場合の節約インパクトをリアルタイムに試算します。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けたSaaS費用の管理にも便利です。
         </p>
 
         <h3 data-i18n="seo_h3_privacy">完全ローカル処理＆CSV・カレンダー連携</h3>
         <p data-i18n="seo_p_privacy">
-          プライバシーを最優先するユーザー向けの<strong>private subscription audit tool local storage</strong>として設計されており、入力データは開発者サーバーへ送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めた<strong>サブスク 棚卸し CSV 出力</strong>（BOM付きUTF-8でExcel文字化け防止）もワンタップで行えます。
+          プライバシーを最優先して設計されており、入力データは開発者サーバーへ一切送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めたExcel対応のCSV出力（BOM付きUTF-8で文字化け防止）もワンタップで行えます。
         </p>
 
         <h2 data-i18n="faq_heading">よくある質問（FAQ）</h2>
@@ -1082,6 +1083,8 @@
   <!-- Footer -->
   <footer class="app-footer">
     <div class="footer-links">
+      <a href="./about.html" data-i18n="about_link">運営者情報・このサイトについて</a>
+      <span aria-hidden="true">|</span>
       <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー</a>
       <span aria-hidden="true">|</span>
       <a href="mailto:kasimayu@orion.ocn.ne.jp">kasimayu@orion.ocn.ne.jp</a>
@@ -1102,6 +1105,7 @@
 
       const STORAGE_KEY = 'quick_sub_audit_v21_data';
       const SETTINGS_KEY = 'quick_sub_audit_v21_settings';
+      const SAMPLE_INIT_KEY = 'quick_sub_audit_v21_sample_initialized';
       const AD_COOLDOWN_MS = 30000;
       let lastAdHookTime = 0;
 
@@ -1110,7 +1114,6 @@
         const now = Date.now();
         if (now - lastAdHookTime < AD_COOLDOWN_MS) return;
         lastAdHookTime = now;
-        // [FUTURE ADMOB HOOK]: window.AndroidBridge?.showInterstitial(actionName);
         void actionName;
       }
 
@@ -1186,11 +1189,11 @@
           print_checked_date: '確認日 / Audit Date:',
           print_signature: '確認者署名 / Signature:',
           seo_h2_about: '登録不要・口座連携なしのサブスク管理＆固定費計算ツールとは？',
-          seo_p_about: '本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いて0秒で使える無料の<strong>サブスク 管理 無料 登録不要 ブラウザ</strong>完結型アプリ（<em>free subscription tracker no bank link</em>）です。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる<strong>固定費 一覧 計算 オフライン</strong>環境をLocalStorageで実現しています。',
+          seo_p_about: '本ツールは、銀行口座連携やクレジットカード情報の入力を一切行わず、開いてすぐに使える無料のブラウザ完結型サブスク管理＆固定費計算アプリです。個人やフリーランス、小規模事業者が「何にいくら払っているか」を瞬時に棚卸しできる安全な環境を、お使いのブラウザ内のLocalStorageだけで実現しています。',
           seo_h3_logic: '計算ロジック・5年節約シミュレーターの仕組み',
-          seo_p_logic: '登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算する<strong>サブスク 年額 計算 節約 シミュレーター</strong>（<em>recurring cost calculator annual savings</em> / <em>cancel subscription savings calculator 5 year</em>）を搭載。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けた<strong>SaaS 費用 管理 シンプル ツール</strong>（<em>saas spend calculator small business free</em>）としても活躍します。',
+          seo_p_logic: '登録した週額・月額・四半期・年額・隔年プランを自動的に月額・年額・3年/5年累計へ換算し、解約した場合の節約インパクトをリアルタイムに試算します。「単発（One-time）」支払いは定期コストから除外し、初年度総支出として別途集計します。また「事業経費（Business）」と「個人用（Personal）」の分離集計に対応しているため、確定申告や経費精算に向けたSaaS費用の管理にも便利です。',
           seo_h3_privacy: '完全ローカル処理＆CSV・カレンダー連携',
-          seo_p_privacy: 'プライバシーを最優先するユーザー向けの<strong>private subscription audit tool local storage</strong>として設計されており、入力データは開発者サーバーへ送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めた<strong>サブスク 棚卸し CSV 出力</strong>（BOM付きUTF-8でExcel文字化け防止）もワンタップで行えます。',
+          seo_p_privacy: 'プライバシーを最優先して設計されており、入力データは開発者サーバーへ一切送信されません。更新日アラート・自動課金フラグ、外部API不要の「.icsカレンダー追加」、さらに税区分メモや支払元を含めたExcel対応のCSV出力（BOM付きUTF-8で文字化け防止）もワンタップで行えます。',
           faq_heading: 'よくある質問（FAQ）',
           faq_q1: '本当に無料・登録不要で使えますか？データはどこに保存されますか？',
           faq_a1: 'はい、完全無料でログイン不要です。入力したデータはすべてお使いのブラウザのLocalStorageに自動保存され、外部サーバーへは送信されません。',
@@ -1201,6 +1204,7 @@
           faq_q4: '無料トライアルや自動更新の解約忘れを防ぐ機能はありますか？',
           faq_a4: '次回更新日と自動更新ON/OFFを登録すると、7日以内・30日以内の項目をリスト上部で強調表示します。さらに各行の「カレンダー追加（.ics）」ボタンで更新3日前のリマインダーをApple/Google/Outlookカレンダーに保存できます。',
           bookmark_hint: '💡 ブラウザのブックマーク（Ctrl+D / ホーム画面に追加）に保存して、毎月の固定費・サブスク棚卸しにご活用ください。',
+          about_link: '運営者情報・このサイトについて',
           privacy_link: 'プライバシーポリシー',
           footer_disclaimer: '© 2026 クイック固定費＆サブスク監査ツール / Quick Subscription & Cost Audit — 本ツールは概算計算ツールです。利用に伴う損害等について開発者は一切の責任を負いません。',
           btn_undo: '元に戻す',
@@ -1303,9 +1307,9 @@
           print_checked_date: 'Audit Date:',
           print_signature: 'Signature:',
           seo_h2_about: 'Why Use a Free Subscription Tracker With No Bank Link?',
-          seo_p_about: 'This is a lightweight <strong>free subscription tracker no bank link</strong> and <strong>private subscription audit tool local storage</strong> utility designed for individuals, freelancers, and small businesses. Start auditing your recurring expenses in 0 seconds with zero login, zero cloud syncing, and complete offline privacy.',
+          seo_p_about: 'This is a lightweight, browser-based subscription tracker that works with no bank link and requires zero sign-up. Built for individuals, freelancers, and small businesses, it lets you audit recurring expenses safely using your browser LocalStorage.',
           seo_h3_logic: 'Recurring Cost Calculator & 5-Year Savings Simulator',
-          seo_p_logic: 'Built as a practical <strong>recurring cost calculator annual savings</strong> and <strong>cancel subscription savings calculator 5 year</strong> engine, it automatically converts weekly, monthly, quarterly, yearly, and biennial plans into monthly, annual, 3-year, and 5-year totals. One-time/lifetime purchases are kept separate from recurring burn rate, while Business and Personal flags make it an ideal <strong>saas spend calculator small business free</strong>.',
+          seo_p_logic: 'It automatically converts weekly, monthly, quarterly, yearly, and biennial plans into monthly, annual, 3-year, and 5-year totals. One-time purchases are separated from recurring burn rate, while Business and Personal tags help streamline SaaS spend tracking.',
           seo_h3_privacy: '100% Local Processing, CSV Export & .ics Reminders',
           seo_p_privacy: 'All inputs remain strictly inside your browser LocalStorage. Track upcoming renewals and auto-renew trials, download zero-API 3-day-advance calendar reminders (.ics) for Apple/Google/Outlook, and export clean UTF-8 CSV files with tax notes and payment methods.',
           faq_heading: 'Frequently Asked Questions (FAQ)',
@@ -1318,6 +1322,7 @@
           faq_q4: 'How do I avoid forgetting free trials or auto-renewals?',
           faq_a4: 'Set the Next Renewal Date and toggle Auto-renew ON. Items due within 7 or 30 days are highlighted at the top, and each row includes a one-click .ics calendar reminder button.',
           bookmark_hint: '💡 Bookmark this page (Ctrl+D / Add to Home Screen) for your monthly subscription and fixed cost audit.',
+          about_link: 'About This Site',
           privacy_link: 'Privacy Policy',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Provided as-is for estimation. The developer assumes no liability for any damages resulting from use.',
           btn_undo: 'Undo',
@@ -1420,9 +1425,9 @@
           print_checked_date: '审计日期:',
           print_signature: '签名:',
           seo_h2_about: '免注册・无需绑定银行卡的免费订阅管理工具',
-          seo_p_about: '本工具是一款注重隐私的<strong>free subscription tracker no bank link</strong>与<strong>private subscription audit tool local storage</strong>应用，无需登录或上传数据，打开即可盘点您的所有定期支出。',
+          seo_p_about: '本工具是一款注重隐私的本地浏览器订阅管理应用，无需绑定银行卡或登录账号，打开即可盘点您的所有定期支出。',
           seo_h3_logic: '定期成本计算与5年节省模拟',
-          seo_p_logic: '内置<strong>recurring cost calculator annual savings</strong>与<strong>cancel subscription savings calculator 5 year</strong>逻辑，自动换算周/月/季/年/两年周期，并区分商业与个人支出，适合作为<strong>saas spend calculator small business free</strong>。',
+          seo_p_logic: '自动换算周、月、季、年与两年周期，测算3年和5年累计成本及节省影响，并支持区分商业与个人支出。',
           seo_h3_privacy: '本地存储、CSV导出与.ics日历提醒',
           seo_p_privacy: '支持一键导出带BOM的UTF-8 CSV文件及生成更新前3天的.ics日历提醒，全程无外部API传输。',
           faq_heading: '常见问题 (FAQ)',
@@ -1435,6 +1440,7 @@
           faq_q4: '如何避免忘记取消免费试用？',
           faq_a4: '设置下次续费日并开启自动续费，7天/30天内到期的项目会置顶高亮，并可下载 .ics 日历提醒。',
           bookmark_hint: '💡 建议收藏本页（Ctrl+D），方便每月进行订阅与固定费用盘点。',
+          about_link: '关于本站',
           privacy_link: '隐私政策',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — 仅供估算参考，开发者不对使用本工具导致的任何损失负责。',
           btn_undo: '撤销',
@@ -1537,9 +1543,9 @@
           print_checked_date: '확인일:',
           print_signature: '서명:',
           seo_h2_about: '가입 불필요・계좌 연동 없는 무료 구독 관리 도구',
-          seo_p_about: '은행 계좌 연동 없이 바로 사용하는 <strong>free subscription tracker no bank link</strong> / <strong>private subscription audit tool local storage</strong> 도구입니다.',
+          seo_p_about: '은행 계좌 연동이나 로그인 없이 브라우저에서 바로 사용하는 안전한 로컬 구독 관리 도구입니다.',
           seo_h3_logic: '정기 비용 계산 및 5년 절약 시뮬레이터',
-          seo_p_logic: '<strong>recurring cost calculator annual savings</strong>와 <strong>cancel subscription savings calculator 5 year</strong> 로직으로 모든 주기를 자동 환산하고 사업 경비와 개인 지출을 분리합니다.',
+          seo_p_logic: '모든 결제 주기를 월간・연간・3년・5년 누적으로 자동 환산하고 사업 경비와 개인 지출을 분리 집계합니다.',
           seo_h3_privacy: '로컬 저장・CSV 출력・.ics 캘린더 알림',
           seo_p_privacy: '모든 데이터는 브라우저 LocalStorage에만 저장되며, BOM 포함 CSV 및 .ics 캘린더 알림 파일을 지원합니다.',
           faq_heading: '자주 묻는 질문 (FAQ)',
@@ -1552,6 +1558,7 @@
           faq_q4: '무료 체험 해지 잊음 방지 기능이 있나요?',
           faq_a4: '7일/30일 이내 갱신 항목 강조 표시 및 .ics 캘린더 알림 다운로드를 제공합니다.',
           bookmark_hint: '💡 브라우저 북마크(Ctrl+D)에 저장하여 매월 고정비를 점검해 보세요.',
+          about_link: '사이트 소개',
           privacy_link: '개인정보처리방침',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — 추정용 도구이며 이용에 따른 손해에 책임을 지지 않습니다.',
           btn_undo: '되돌리기',
@@ -1654,9 +1661,9 @@
           print_checked_date: 'Fecha de auditoría:',
           print_signature: 'Firma:',
           seo_h2_about: '¿Qué es un rastreador de suscripciones gratuito sin vínculo bancario?',
-          seo_p_about: 'Una herramienta <strong>free subscription tracker no bank link</strong> y <strong>private subscription audit tool local storage</strong> sin registro ni envío de datos.',
+          seo_p_about: 'Una herramienta privada que funciona en su navegador sin registro ni vínculo bancario, almacenando todo localmente en LocalStorage.',
           seo_h3_logic: 'Cálculo recurrente y simulador de ahorro a 5 años',
-          seo_p_logic: 'Convierte planes semanales, mensuales, trimestrales y anuales con lógica de <strong>recurring cost calculator annual savings</strong> y separa gastos comerciales de personales.',
+          seo_p_logic: 'Convierte planes semanales, mensuales, trimestrales y anuales, calcula totales a 3 y 5 años y separa gastos comerciales de personales.',
           seo_h3_privacy: 'LocalStorage, CSV y recordatorios .ics',
           seo_p_privacy: 'Todo se guarda en su navegador. Exporte CSV UTF-8 y recordatorios de calendario .ics sin API externas.',
           faq_heading: 'Preguntas Frecuentes (FAQ)',
@@ -1669,6 +1676,7 @@
           faq_q4: '¿Cómo evito olvidar pruebas gratuitas?',
           faq_a4: 'Se destacan los vencimientos a 7 y 30 días y puede descargar un recordatorio .ics.',
           bookmark_hint: '💡 Guarde esta página en favoritos (Ctrl+D) para su revisión mensual.',
+          about_link: 'Sobre este sitio',
           privacy_link: 'Política de Privacidad',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Herramienta de estimación sin responsabilidad por daños.',
           btn_undo: 'Deshacer',
@@ -1699,8 +1707,7 @@
           badge_due_7: 'Cobro en 7 días',
           badge_due_30: 'Vence en 30 días',
           badge_trial: 'Fin de prueba próximo'
-        }
-,
+        },
         pt: {
           top_disclaimer: 'Apenas para estimativa. Verifique impostos, contabilidade e contratos com um profissional. Os dados ficam apenas no seu navegador.',
           app_title: 'Auditoria Rápida de Assinaturas e Custos Fixos｜Sem Cadastro',
@@ -1772,9 +1779,9 @@
           print_checked_date: 'Data da auditoria:',
           print_signature: 'Assinatura:',
           seo_h2_about: 'Rastreador de assinaturas gratuito sem vínculo bancário',
-          seo_p_about: 'Uma ferramenta <strong>free subscription tracker no bank link</strong> e <strong>private subscription audit tool local storage</strong> sem login.',
+          seo_p_about: 'Uma ferramenta privada que funciona no navegador sem login ou vínculo bancário, salvando tudo no LocalStorage.',
           seo_h3_logic: 'Simulador de economia em 5 anos',
-          seo_p_logic: 'Cálculo automático <strong>recurring cost calculator annual savings</strong> com separação de despesas de negócio e pessoais.',
+          seo_p_logic: 'Cálculo automático de custos recorrentes anuais e de 5 anos com separação de despesas de negócio e pessoais.',
           seo_h3_privacy: 'LocalStorage, CSV e .ics',
           seo_p_privacy: 'Exporte CSV UTF-8 e lembretes de calendário .ics sem enviar dados para servidores.',
           faq_heading: 'Perguntas Frequentes (FAQ)',
@@ -1787,6 +1794,7 @@
           faq_q4: 'Como evitar esquecer períodos de teste?',
           faq_a4: 'Destacamos vencimentos em 7/30 dias e geramos arquivos .ics.',
           bookmark_hint: '💡 Salve nos favoritos (Ctrl+D) para sua revisão mensal.',
+          about_link: 'Sobre este site',
           privacy_link: 'Política de Privacidade',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Apenas para estimativa.',
           btn_undo: 'Desfazer',
@@ -1889,9 +1897,9 @@
           print_checked_date: 'Date d’audit :',
           print_signature: 'Signature :',
           seo_h2_about: 'Suivi d’abonnements gratuit sans lien bancaire',
-          seo_p_about: 'Un outil <strong>free subscription tracker no bank link</strong> et <strong>private subscription audit tool local storage</strong> 100% privé.',
+          seo_p_about: 'Un outil 100% privé fonctionnant dans le navigateur sans inscription ni connexion bancaire.',
           seo_h3_logic: 'Calculateur d’économies sur 5 ans',
-          seo_p_logic: 'Conversion automatique (<strong>recurring cost calculator annual savings</strong>) avec séparation Pro / Perso.',
+          seo_p_logic: 'Conversion automatique des cycles de facturation avec séparation des dépenses Pro et Perso.',
           seo_h3_privacy: 'LocalStorage, CSV et rappels .ics',
           seo_p_privacy: 'Exportez un CSV UTF-8 et des rappels de calendrier .ics sans API externe.',
           faq_heading: 'Questions Fréquentes (FAQ)',
@@ -1904,6 +1912,7 @@
           faq_q4: 'Comment ne pas oublier un essai gratuit ?',
           faq_a4: 'Alerte à 7/30 jours et téléchargement de rappel .ics.',
           bookmark_hint: '💡 Ajoutez cette page aux favoris (Ctrl+D) pour votre audit mensuel.',
+          about_link: 'À propos',
           privacy_link: 'Politique de Confidentialité',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Outil estimatif sans garantie.',
           btn_undo: 'Annuler',
@@ -2006,9 +2015,9 @@
           print_checked_date: 'Prüfdatum:',
           print_signature: 'Unterschrift:',
           seo_h2_about: 'Kostenloser Abo-Tracker ohne Bankverbindung',
-          seo_p_about: 'Ein privates <strong>free subscription tracker no bank link</strong> und <strong>private subscription audit tool local storage</strong> Tool ohne Login.',
+          seo_p_about: 'Ein privates Browser-Tool ohne Anmeldung oder Bankverbindung, das alle Daten lokal im LocalStorage speichert.',
           seo_h3_logic: '5-Jahres-Einsparrechner',
-          seo_p_logic: 'Automatische Umrechnung (<strong>recurring cost calculator annual savings</strong>) inkl. Trennung von Geschäfts- und Privatkosten.',
+          seo_p_logic: 'Automatische Umrechnung der Abrechnungszyklen inkl. Trennung von Geschäfts- und Privatkosten.',
           seo_h3_privacy: 'LocalStorage, CSV & .ics-Erinnerungen',
           seo_p_privacy: 'UTF-8 CSV-Export und .ics-Kalenderdateien komplett ohne externe APIs.',
           faq_heading: 'Häufige Fragen (FAQ)',
@@ -2021,6 +2030,7 @@
           faq_q4: 'Wie vermeide ich vergessene Probeabos?',
           faq_a4: 'Warnung bei 7/30 Tagen und .ics-Kalendererinnerung.',
           bookmark_hint: '💡 Lesezeichen setzen (Strg+D) für Ihr monatliches Fixkosten-Audit.',
+          about_link: 'Über diese Seite',
           privacy_link: 'Datenschutz',
           footer_disclaimer: '© 2026 Quick Subscription & Cost Audit — Nur zu Schätzzwecken.',
           btn_undo: 'Rückgängig',
@@ -2053,378 +2063,575 @@
           badge_trial: 'Testphase endet bald'
         }
       };
+const currencySymbols = {
+        JPY: '¥',
+        USD: '$',
+        EUR: '€',
+        GBP: '£',
+        CAD: 'CA$',
+        AUD: 'A$'
+      };
 
-      const CURRENCY_SYMBOLS = { JPY: '¥', USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$' };
-      let items = [];
-      let lastBackupForUndo = null;
-      let undoTimer = null;
-      let currentSort = 'amount_desc';
-      let currentLang = 'ja';
-      let settings = { lang: 'auto', baseCurrency: 'JPY' };
+      const state = {
+        items: [],
+        lang: 'ja',
+        langPref: 'auto',
+        baseCurrency: 'JPY',
+        sortBy: 'amount',
+        undoBackup: null,
+        undoTimer: null
+      };
 
-      // Safe LocalStorage Helpers
-      function safeLoad(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (e) {
-          return fallback;
+      function detectInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+        if (urlLang && translations[urlLang]) {
+          state.langPref = urlLang;
+          return urlLang;
         }
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          if (saved.langPref === 'auto') {
+            state.langPref = 'auto';
+          } else if (saved.langPref && translations[saved.langPref]) {
+            state.langPref = saved.langPref;
+            return saved.langPref;
+          }
+        } catch (e) {}
+        const browserLang = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+        return translations[browserLang] ? browserLang : 'en';
       }
-      function safeSave(key, val) {
+
+      function detectInitialCurrency() {
         try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch (e) {
-          // Ignore quota/incognito errors safely
-        }
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          if (saved.baseCurrency && currencySymbols[saved.baseCurrency]) {
+            return saved.baseCurrency;
+          }
+        } catch (e) {}
+        const lang = state.lang;
+        if (lang === 'ja') return 'JPY';
+        if (lang === 'de' || lang === 'fr' || lang === 'es') return 'EUR';
+        return 'USD';
       }
 
       function t(key) {
-        const dict = translations[currentLang] || translations.en;
-        return dict[key] !== undefined ? dict[key] : (translations.en[key] || key);
+        const dict = translations[state.lang] || translations.en;
+        return dict[key] || translations.en[key] || key;
       }
 
-      function resolveAutoLang() {
-        const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
-        return translations[nav] ? nav : 'en';
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+            langPref: state.langPref,
+            baseCurrency: state.baseCurrency
+          }));
+        } catch (e) {}
       }
 
-      function updateLanguage(selected) {
-        settings.lang = selected;
-        safeSave(SETTINGS_KEY, settings);
-        currentLang = selected === 'auto' ? resolveAutoLang() : (translations[selected] ? selected : 'en');
-        document.documentElement.lang = currentLang;
-
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          const val = t(k);
-          if (val.indexOf('<') !== -1) el.innerHTML = val;
-          else el.textContent = val;
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-          el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
-        });
-        const editId = document.getElementById('editId').value;
-        document.getElementById('formTitle').textContent = editId ? t('form_title_edit') : t('form_title');
-        document.getElementById('submitBtn').textContent = editId ? t('btn_update') : t('btn_add');
-        renderAll();
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+        } catch (e) {}
       }
 
-      function fmtMoney(num, curr) {
-        const c = curr || settings.baseCurrency;
-        const sym = CURRENCY_SYMBOLS[c] || (c + ' ');
-        const val = Number.isFinite(num) ? num : 0;
-        const decimals = c === 'JPY' ? 0 : 2;
-        return sym + val.toLocaleString(currentLang === 'ja' ? 'ja-JP' : 'en-US', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        });
-      }
-
-      function getCycleMonthlyFactor(cycle) {
-        switch (cycle) {
-          case 'weekly': return 52 / 12;
-          case 'monthly': return 1;
-          case 'quarterly': return 1 / 3;
-          case 'yearly': return 1 / 12;
-          case 'biennial': return 1 / 24;
-          case 'onetime': return 0;
-          default: return 1;
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.items = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+        if (!localStorage.getItem(SAMPLE_INIT_KEY)) {
+          localStorage.setItem(SAMPLE_INIT_KEY, '1');
+          state.items = createSampleItems();
+          saveData();
         }
       }
 
-      function getCycleLabel(cycle) {
-        return t('cycle_' + cycle) || cycle;
+      function addDaysIso(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
       }
 
-      function getStatusLabel(status) {
-        return t('status_' + status) || status;
+      function createSampleItems() {
+        const base = state.baseCurrency;
+        const isJpy = base === 'JPY';
+        return [
+          {
+            id: 'sample-' + Date.now() + '-1',
+            name: 'Adobe Creative Cloud',
+            amount: isJpy ? 7780 : 59.99,
+            currency: base,
+            cycle: 'monthly',
+            type: 'business',
+            category: 'SaaS',
+            payment: 'Business Card',
+            taxNote: isJpy ? '課税仕入 / インボイス有' : 'Tax Deductible',
+            nextDate: addDaysIso(5),
+            autoRenew: true,
+            status: 'active',
+            fxRate: 0
+          },
+          {
+            id: 'sample-' + Date.now() + '-2',
+            name: 'Netflix Standard',
+            amount: isJpy ? 1590 : 15.49,
+            currency: base,
+            cycle: 'monthly',
+            type: 'personal',
+            category: 'Entertainment',
+            payment: 'Visa',
+            taxNote: '',
+            nextDate: addDaysIso(18),
+            autoRenew: true,
+            status: 'cancel_soon',
+            fxRate: 0
+          },
+          {
+            id: 'sample-' + Date.now() + '-3',
+            name: 'Domain & Cloud Server',
+            amount: isJpy ? 13200 : 120,
+            currency: base,
+            cycle: 'yearly',
+            type: 'business',
+            category: 'Cloud',
+            payment: 'PayPal',
+            taxNote: isJpy ? '通信費 / 年払' : 'Hosting Annual',
+            nextDate: addDaysIso(64),
+            autoRenew: true,
+            status: 'active',
+            fxRate: 0
+          }
+        ];
       }
 
-      function getCategoryLabel(cat) {
-        const map = { SaaS: 'cat_saas', AI: 'cat_ai', Entertainment: 'cat_ent', Cloud: 'cat_cloud', Utilities: 'cat_util', Other: 'cat_other' };
-        return t(map[cat] || 'cat_other');
+      function formatMoney(amount, currency) {
+        const cur = currency || state.baseCurrency;
+        const sym = currencySymbols[cur] || '';
+        const isZeroDec = cur === 'JPY';
+        const num = Number(amount) || 0;
+        const formatted = num.toLocaleString(state.lang === 'ja' ? 'ja-JP' : 'en-US', {
+          minimumFractionDigits: isZeroDec ? 0 : 2,
+          maximumFractionDigits: isZeroDec ? 0 : 2
+        });
+        return sym ? (sym + formatted) : (formatted + ' ' + cur);
       }
 
-      function getConvertedBaseAmount(item) {
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getAnnualRaw(item) {
         const amt = Number(item.amount) || 0;
-        if (item.currency === settings.baseCurrency) return amt;
-        const rate = Number(item.fxRate) || 0;
-        if (rate > 0) return amt * rate;
-        return null; // Unconverted foreign currency
+        switch (item.cycle) {
+          case 'monthly': return amt * 12;
+          case 'yearly': return amt;
+          case 'quarterly': return amt * 4;
+          case 'weekly': return amt * 52;
+          case 'biennial': return amt / 2;
+          case 'onetime': return 0;
+          default: return amt * 12;
+        }
       }
 
-      function daysUntil(dateStr) {
+      function getConvertedAmount(item, rawAmount) {
+        if (item.currency === state.baseCurrency) {
+          return { ok: true, value: rawAmount };
+        }
+        const rate = Number(item.fxRate) || 0;
+        if (rate > 0) {
+          return { ok: true, value: rawAmount * rate };
+        }
+        return { ok: false, value: rawAmount };
+      }
+
+      function getDaysUntil(dateStr) {
         if (!dateStr) return null;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const target = new Date(dateStr + 'T00:00:00');
         if (isNaN(target.getTime())) return null;
-        return Math.ceil((target - today) / 86400000);
+        return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       }
 
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, s => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[s]));
+      function applyTranslations() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (key) el.setAttribute('placeholder', t(key));
+        });
+        const editId = document.getElementById('editId').value;
+        document.getElementById('formTitle').textContent = editId ? t('form_title_edit') : t('form_title');
+        document.getElementById('submitBtn').textContent = editId ? t('btn_update') : t('btn_add');
       }
 
-      function showToast(msg, allowUndo) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toastMsg').textContent = msg;
-        const undoBtn = document.getElementById('toastUndoBtn');
-        undoBtn.style.display = allowUndo ? 'inline-block' : 'none';
-        toast.classList.add('show');
-        clearTimeout(undoTimer);
-        undoTimer = setTimeout(() => toast.classList.remove('show'), 6000);
-      }
+      function render() {
+        let activeAnnual = 0;
+        let cancelSoonAnnual = 0;
+        let canceledAnnual = 0;
+        let bizAnnual = 0;
+        let personalAnnual = 0;
+        let oneTimeTotal = 0;
+        let activeCount = 0;
+        let canceledCount = 0;
 
-      function saveItems() {
-        safeSave(STORAGE_KEY, items);
-      }
-
-      function renderAll() {
-        let activeMonthly = 0, activeAnnual = 0, oneTimeTotal = 0;
-        let cancelSoonAnnual = 0, savedThisYear = 0;
-        let bizMonthly = 0, bizAnnual = 0, personalMonthly = 0, personalAnnual = 0;
-        let activeCount = 0, canceledCount = 0;
-        const catTotals = {};
-        const fxMissing = {};
+        const unconvertedSubtotals = {};
+        const categoryMap = {};
         const alertItems = [];
 
-        items.forEach(item => {
-          const baseAmt = getConvertedBaseAmount(item);
+        state.items.forEach(item => {
           const isOneTime = item.cycle === 'onetime';
-          const mFactor = getCycleMonthlyFactor(item.cycle);
-          const dLeft = daysUntil(item.nextDate);
+          const rawAnnual = getAnnualRaw(item);
+          const rawOneTime = isOneTime ? (Number(item.amount) || 0) : 0;
 
-          if ((item.status === 'active' || item.status === 'cancel_soon') && dLeft !== null && dLeft >= 0 && dLeft <= 30) {
-            const isTrial = Number(item.amount) === 0;
-            if (isTrial || dLeft <= 7 || dLeft <= 30) {
-              alertItems.push({ item, dLeft, isTrial });
-            }
-          }
+          if (item.status === 'active' || item.status === 'cancel_soon') {
+            if (isOneTime) {
+              const convOt = getConvertedAmount(item, rawOneTime);
+              if (convOt.ok) oneTimeTotal += convOt.value;
+            } else {
+              const conv = getConvertedAmount(item, rawAnnual);
+              if (conv.ok) {
+                activeAnnual += conv.value;
+                activeCount++;
+                if (item.status === 'cancel_soon') {
+                  cancelSoonAnnual += conv.value;
+                }
+                if (item.type === 'business') bizAnnual += conv.value;
+                else personalAnnual += conv.value;
 
-          if (baseAmt === null) {
-            if (item.status === 'active' || item.status === 'cancel_soon') {
-              const mForeign = isOneTime ? 0 : (Number(item.amount) || 0) * mFactor;
-              fxMissing[item.currency] = (fxMissing[item.currency] || 0) + (isOneTime ? Number(item.amount) || 0 : mForeign);
+                const cat = item.category || 'Other';
+                categoryMap[cat] = (categoryMap[cat] || 0) + (conv.value / 12);
+              } else {
+                unconvertedSubtotals[item.currency] = (unconvertedSubtotals[item.currency] || 0) + (rawAnnual / 12);
+                activeCount++;
+              }
             }
-            return;
-          }
 
-          const monthly = isOneTime ? 0 : baseAmt * mFactor;
-          const annual = monthly * 12;
-
-          if (item.status === 'active') {
-            activeCount++;
-            if (isOneTime) oneTimeTotal += baseAmt;
-            else {
-              activeMonthly += monthly;
-              activeAnnual += annual;
-              catTotals[item.category] = (catTotals[item.category] || 0) + monthly;
-              if (item.type === 'business') { bizMonthly += monthly; bizAnnual += annual; }
-              else { personalMonthly += monthly; personalAnnual += annual; }
+            const days = getDaysUntil(item.nextDate);
+            if (days !== null && days >= 0 && days <= 30) {
+              alertItems.push({ item, days });
             }
-          } else if (item.status === 'cancel_soon') {
-            activeCount++;
-            if (isOneTime) oneTimeTotal += baseAmt;
-            else {
-              activeMonthly += monthly;
-              activeAnnual += annual;
-              cancelSoonAnnual += annual;
-              catTotals[item.category] = (catTotals[item.category] || 0) + monthly;
-              if (item.type === 'business') { bizMonthly += monthly; bizAnnual += annual; }
-              else { personalMonthly += monthly; personalAnnual += annual; }
+          } else if (item.status === 'canceled' && !isOneTime) {
+            const conv = getConvertedAmount(item, rawAnnual);
+            if (conv.ok) {
+              canceledAnnual += conv.value;
             }
-          } else if (item.status === 'canceled') {
             canceledCount++;
-            if (!isOneTime) savedThisYear += annual;
           }
         });
 
-        // Update KPIs
-        document.getElementById('kpiMonthly').textContent = fmtMoney(activeMonthly);
-        document.getElementById('kpiOneTimeSub').textContent = `${t('lbl_onetime_short')}: ${fmtMoney(oneTimeTotal)}`;
-        document.getElementById('kpiAnnual').textContent = fmtMoney(activeAnnual);
-        document.getElementById('kpiActiveCount').textContent = `${t('lbl_active_count')}: ${activeCount}${t('lbl_items')}`;
-        document.getElementById('kpi5Y').textContent = fmtMoney(activeAnnual * 5);
-        document.getElementById('kpi3YSub').textContent = `${t('lbl_3y_cum')}: ${fmtMoney(activeAnnual * 3)}`;
-        document.getElementById('kpiCancelAnnual').textContent = fmtMoney(cancelSoonAnnual);
-        document.getElementById('kpiCancel5Y').textContent = `${t('lbl_5y_save')}: ${fmtMoney(cancelSoonAnnual * 5)}`;
-        document.getElementById('kpiSavedYear').textContent = fmtMoney(savedThisYear);
-        document.getElementById('kpiCanceledCount').textContent = `${t('lbl_canceled_count')}: ${canceledCount}${t('lbl_items')}`;
-        document.getElementById('kpiBizAnnual').textContent = fmtMoney(bizAnnual);
-        document.getElementById('kpiBizMonthly').textContent = `${t('lbl_monthly_short')}: ${fmtMoney(bizMonthly)}`;
-        document.getElementById('kpiPersonalAnnual').textContent = fmtMoney(personalAnnual);
-        document.getElementById('kpiPersonalMonthly').textContent = `${t('lbl_monthly_short')}: ${fmtMoney(personalMonthly)}`;
+        const activeMonthly = activeAnnual / 12;
+        document.getElementById('kpiMonthly').textContent = formatMoney(activeMonthly);
+        document.getElementById('kpiOneTimeSub').textContent = t('lbl_onetime_short') + ': ' + formatMoney(oneTimeTotal);
+        document.getElementById('kpiAnnual').textContent = formatMoney(activeAnnual);
+        document.getElementById('kpiActiveCount').textContent = t('lbl_active_count') + ': ' + activeCount + t('lbl_items');
+        document.getElementById('kpi5Y').textContent = formatMoney(activeAnnual * 5);
+        document.getElementById('kpi3YSub').textContent = t('lbl_3y_cum') + ': ' + formatMoney(activeAnnual * 3);
+        document.getElementById('kpiCancelAnnual').textContent = formatMoney(cancelSoonAnnual);
+        document.getElementById('kpiCancel5Y').textContent = t('lbl_5y_save') + ': ' + formatMoney(cancelSoonAnnual * 5);
+        document.getElementById('kpiSavedYear').textContent = formatMoney(canceledAnnual);
+        document.getElementById('kpiCanceledCount').textContent = t('lbl_canceled_count') + ': ' + canceledCount + t('lbl_items');
+        document.getElementById('kpiBizAnnual').textContent = formatMoney(bizAnnual);
+        document.getElementById('kpiBizMonthly').textContent = t('lbl_monthly_short') + ': ' + formatMoney(bizAnnual / 12);
+        document.getElementById('kpiPersonalAnnual').textContent = formatMoney(personalAnnual);
+        document.getElementById('kpiPersonalMonthly').textContent = t('lbl_monthly_short') + ': ' + formatMoney(personalAnnual / 12);
 
-        // Foreign Currency Missing Rate Banner
-        const fxBox = document.getElementById('fxWarning');
-        const fxKeys = Object.keys(fxMissing);
+        // FX warning
+        const fxKeys = Object.keys(unconvertedSubtotals);
+        const fxWarnEl = document.getElementById('fxWarning');
         if (fxKeys.length > 0) {
-          fxBox.textContent = t('fx_warn_prefix') + fxKeys.map(c => `${c}: ${fmtMoney(fxMissing[c], c)}`).join(' / ');
-          fxBox.classList.add('show');
+          const parts = fxKeys.map(cur => `${cur}: ${formatMoney(unconvertedSubtotals[cur], cur)}/${t('lbl_monthly_short')}`);
+          fxWarnEl.textContent = t('fx_warn_prefix') + parts.join(' , ');
+          fxWarnEl.classList.add('show');
         } else {
-          fxBox.classList.remove('show');
+          fxWarnEl.classList.remove('show');
         }
 
-        // Renewal Alerts Box
-        const alertBox = document.getElementById('renewalAlerts');
-        const alertListEl = document.getElementById('renewalAlertsList');
+        // Renewal alerts
+        const alertsBox = document.getElementById('renewalAlerts');
+        const alertsList = document.getElementById('renewalAlertsList');
         if (alertItems.length > 0) {
-          alertItems.sort((a, b) => a.dLeft - b.dLeft);
-          alertListEl.innerHTML = alertItems.map(a => {
-            const cls = a.isTrial ? 'trial' : (a.dLeft <= 7 ? 'urgent' : 'soon');
-            const label = a.isTrial ? t('badge_trial') : (a.dLeft <= 7 ? t('badge_due_7') : t('badge_due_30'));
+          alertItems.sort((a, b) => a.days - b.days);
+          alertsBox.classList.add('has-alerts');
+          alertsList.innerHTML = alertItems.map(({ item, days }) => {
+            const badgeClass = days <= 7 ? 'urgent' : 'soon';
+            const badgeText = days <= 7 ? t('badge_due_7') : t('badge_due_30');
             return `<div class="alert-item">
-              <span><span class="alert-badge ${cls}">${label}</span> <strong>${escapeHtml(a.item.name)}</strong> (${a.item.nextDate})</span>
-              <span>${fmtMoney(a.item.amount, a.item.currency)} / ${a.dLeft}d</span>
+              <div>
+                <span class="alert-badge ${badgeClass}">${escapeHtml(badgeText)} (${days}d)</span>
+                <strong style="margin-left:6px;">${escapeHtml(item.name)}</strong>
+                <span style="color:var(--muted);margin-left:6px;">${escapeHtml(item.nextDate)}</span>
+              </div>
+              <div>
+                <strong>${formatMoney(item.amount, item.currency)}</strong>
+              </div>
             </div>`;
           }).join('');
-          alertBox.classList.add('has-alerts');
         } else {
-          alertBox.classList.remove('has-alerts');
+          alertsBox.classList.remove('has-alerts');
+          alertsList.innerHTML = '';
         }
 
-        // Sort & Render List
-        const sorted = [...items].sort((a, b) => {
-          if (currentSort === 'date_asc') {
+        // Print Meta
+        document.getElementById('printMeta').textContent =
+          'Audit Date: ' + new Date().toISOString().slice(0, 10) +
+          ' | Base Currency: ' + state.baseCurrency +
+          ' | Items: ' + state.items.length;
+
+        renderList();
+        renderChart(categoryMap);
+      }
+
+      function renderList() {
+        const listEl = document.getElementById('subList');
+        if (state.items.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;">${escapeHtml(t('empty_list'))}</div>`;
+          return;
+        }
+
+        const sorted = [...state.items].sort((a, b) => {
+          if (state.sortBy === 'date') {
             const da = a.nextDate || '9999-12-31';
             const db = b.nextDate || '9999-12-31';
             return da.localeCompare(db);
           }
-          const va = (getConvertedBaseAmount(a) ?? 0) * (a.cycle === 'onetime' ? 0 : getCycleMonthlyFactor(a.cycle));
-          const vb = (getConvertedBaseAmount(b) ?? 0) * (b.cycle === 'onetime' ? 0 : getCycleMonthlyFactor(b.cycle));
+          const va = getConvertedAmount(a, a.cycle === 'onetime' ? a.amount : getAnnualRaw(a)).value;
+          const vb = getConvertedAmount(b, b.cycle === 'onetime' ? b.amount : getAnnualRaw(b)).value;
           return vb - va;
         });
 
-        const listEl = document.getElementById('subList');
-        if (sorted.length === 0) {
-          listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:14px;">${escapeHtml(t('empty_list'))}</div>`;
-        } else {
-          listEl.innerHTML = sorted.map(item => {
-            const baseAmt = getConvertedBaseAmount(item);
-            const isOneTime = item.cycle === 'onetime';
-            const monthlyBase = baseAmt !== null && !isOneTime ? baseAmt * getCycleMonthlyFactor(item.cycle) : null;
-            const annualBase = monthlyBase !== null ? monthlyBase * 12 : null;
-            const dLeft = daysUntil(item.nextDate);
-            const isUrgent = (item.status === 'active' || item.status === 'cancel_soon') && dLeft !== null && dLeft >= 0 && dLeft <= 7;
-            const isTrial = isUrgent && Number(item.amount) === 0;
+        listEl.innerHTML = sorted.map(item => {
+          const isOneTime = item.cycle === 'onetime';
+          const rawAnnual = getAnnualRaw(item);
+          const days = getDaysUntil(item.nextDate);
+          const isUrgent = (item.status === 'active' || item.status === 'cancel_soon') && days !== null && days >= 0 && days <= 7;
+          const cycleLabel = t('cycle_' + item.cycle);
+          const typeBadge = item.type === 'business'
+            ? `<span class="badge badge-biz">${escapeHtml(t('type_business'))}</span>`
+            : `<span class="badge badge-personal">${escapeHtml(t('type_personal'))}</span>`;
+          const dueBadge = isUrgent ? `<span class="badge badge-urgent">${escapeHtml(t('badge_due_7'))}</span>` : '';
 
-            return `<div class="sub-row status-${item.status} ${isUrgent ? 'is-urgent' : ''}">
-              <div class="sub-row-main">
-                <div class="sub-title-col">
-                  <div class="sub-name-line">
-                    <span class="sub-name">${escapeHtml(item.name)}</span>
-                    <span class="badge ${item.type === 'business' ? 'badge-biz' : 'badge-personal'}">${item.type === 'business' ? t('type_business') : t('type_personal')}</span>
-                    <span class="badge badge-cat">${escapeHtml(getCategoryLabel(item.category))}</span>
-                    <span class="badge badge-cycle">${escapeHtml(getCycleLabel(item.cycle))}</span>
-                    ${isTrial ? `<span class="badge badge-trial">${t('badge_trial')}</span>` : (isUrgent && item.autoRenew ? `<span class="badge badge-urgent">${t('badge_due_7')}</span>` : '')}
-                  </div>
-                  <div style="font-size:12px;color:var(--muted);">
-                    ${fmtMoney(item.amount, item.currency)} ${item.nextDate ? `• ${item.nextDate}` : ''} ${item.payment ? `• ${escapeHtml(item.payment)}` : ''}
-                  </div>
+          return `<div class="sub-row status-${escapeHtml(item.status)} ${isUrgent ? 'is-urgent' : ''}">
+            <div class="sub-row-main">
+              <div class="sub-title-col">
+                <div class="sub-name-line">
+                  <span class="sub-name">${escapeHtml(item.name)}</span>
+                  ${typeBadge}
+                  <span class="badge badge-cat">${escapeHtml(item.category || 'Other')}</span>
+                  <span class="badge badge-cycle">${escapeHtml(cycleLabel)}</span>
+                  ${dueBadge}
                 </div>
-                <div class="sub-costs">
-                  <div class="cost-block">
-                    <span>${t('lbl_monthly_short')}</span>
-                    <strong>${isOneTime ? '-' : (monthlyBase !== null ? fmtMoney(monthlyBase) : fmtMoney(item.amount, item.currency))}</strong>
-                  </div>
-                  <div class="cost-block">
-                    <span>${t('lbl_yearly_short')}</span>
-                    <strong>${isOneTime ? fmtMoney(baseAmt ?? item.amount, baseAmt !== null ? settings.baseCurrency : item.currency) : (annualBase !== null ? fmtMoney(annualBase) : '-')}</strong>
-                  </div>
-                </div>
-                <div class="sub-actions">
-                  <select class="status-select-inline" data-id="${item.id}" aria-label="Status">
-                    <option value="active" ${item.status === 'active' ? 'selected' : ''}>${t('status_active')}</option>
-                    <option value="cancel_soon" ${item.status === 'cancel_soon' ? 'selected' : ''}>${t('status_cancel_soon')}</option>
-                    <option value="paused" ${item.status === 'paused' ? 'selected' : ''}>${t('status_paused')}</option>
-                    <option value="canceled" ${item.status === 'canceled' ? 'selected' : ''}>${t('status_canceled')}</option>
-                  </select>
-                  ${item.nextDate ? `<button type="button" class="btn btn-sm btn-ics" data-id="${item.id}" title="Add 3-day reminder to Calendar">📅 ${t('btn_ics')}</button>` : ''}
-                  <button type="button" class="btn btn-sm btn-edit" data-id="${item.id}">${t('btn_edit')}</button>
-                  <button type="button" class="btn btn-sm btn-danger-outline btn-del" data-id="${item.id}">${t('btn_del')}</button>
+                <div style="font-size:12px;color:var(--muted);">
+                  ${item.nextDate ? escapeHtml(t('label_next_date') + ': ' + item.nextDate) : ''}
+                  ${item.autoRenew ? ' · Auto-renew ON' : ''}
                 </div>
               </div>
-              <details class="row-details">
-                <summary>${t('row_more')}</summary>
-                <div class="row-meta-grid">
-                  <div><strong>${t('label_payment')}:</strong> ${escapeHtml(item.payment || '-')}</div>
-                  <div><strong>${t('label_tax_note')}:</strong> ${escapeHtml(item.taxNote || '-')}</div>
-                  <div><strong>${t('label_auto_renew')}:</strong> ${item.autoRenew ? 'ON' : 'OFF'}</div>
-                  <div><strong>${t('label_fx_rate')}:</strong> ${item.fxRate > 0 ? item.fxRate : '-'}</div>
+              <div class="sub-costs">
+                <div class="cost-block">
+                  <span>${escapeHtml(isOneTime ? t('lbl_onetime_short') : t('lbl_monthly_short'))}</span>
+                  <strong>${formatMoney(isOneTime ? item.amount : rawAnnual / 12, item.currency)}</strong>
                 </div>
-              </details>
-            </div>`;
-          }).join('');
-        }
-
-        // Pure CSS Category Bar Chart
-        const chartEl = document.getElementById('categoryChart');
-        const totalForChart = Object.values(catTotals).reduce((a, b) => a + b, 0);
-        if (totalForChart <= 0) {
-          chartEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${escapeHtml(t('empty_chart'))}</div>`;
-        } else {
-          const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-          chartEl.innerHTML = entries.map(([cat, val]) => {
-            const pct = Math.min(100, (val / totalForChart) * 100);
-            return `<div class="chart-row">
-              <div class="chart-label-line">
-                <span>${escapeHtml(getCategoryLabel(cat))}</span>
-                <span>${fmtMoney(val)} (${pct.toFixed(1)}%)</span>
+                ${isOneTime ? '' : `<div class="cost-block">
+                  <span>${escapeHtml(t('lbl_yearly_short'))}</span>
+                  <strong>${formatMoney(rawAnnual, item.currency)}</strong>
+                </div>`}
               </div>
-              <div class="chart-track"><div class="chart-fill" style="width:${pct.toFixed(1)}%;"></div></div>
-            </div>`;
-          }).join('');
-        }
-
-        // Print Meta
-        document.getElementById('printMeta').textContent = `Base Currency: ${settings.baseCurrency} | Generated: ${new Date().toLocaleDateString()} | Items: ${items.length}`;
+              <div class="sub-actions">
+                <select class="status-select-inline" data-action="status" data-id="${escapeHtml(item.id)}" aria-label="Status">
+                  <option value="active" ${item.status === 'active' ? 'selected' : ''}>${escapeHtml(t('status_active'))}</option>
+                  <option value="cancel_soon" ${item.status === 'cancel_soon' ? 'selected' : ''}>${escapeHtml(t('status_cancel_soon'))}</option>
+                  <option value="paused" ${item.status === 'paused' ? 'selected' : ''}>${escapeHtml(t('status_paused'))}</option>
+                  <option value="canceled" ${item.status === 'canceled' ? 'selected' : ''}>${escapeHtml(t('status_canceled'))}</option>
+                </select>
+                ${item.nextDate ? `<button type="button" class="btn btn-sm" data-action="ics" data-id="${escapeHtml(item.id)}">${escapeHtml(t('btn_ics'))}</button>` : ''}
+                <button type="button" class="btn btn-sm" data-action="edit" data-id="${escapeHtml(item.id)}">${escapeHtml(t('btn_edit'))}</button>
+                <button type="button" class="btn btn-sm btn-danger-outline" data-action="delete" data-id="${escapeHtml(item.id)}">${escapeHtml(t('btn_del'))}</button>
+              </div>
+            </div>
+            <details class="row-details">
+              <summary>${escapeHtml(t('row_more'))}</summary>
+              <div class="row-meta-grid">
+                <div><strong>${escapeHtml(t('label_payment'))}:</strong> ${escapeHtml(item.payment || '-')}</div>
+                <div><strong>${escapeHtml(t('label_tax_note'))}:</strong> ${escapeHtml(item.taxNote || '-')}</div>
+                <div><strong>${escapeHtml(t('label_amount'))}:</strong> ${formatMoney(item.amount, item.currency)} (${escapeHtml(item.currency)})</div>
+                <div><strong>${escapeHtml(t('label_fx_rate'))}:</strong> ${item.fxRate ? escapeHtml(String(item.fxRate)) : '-'}</div>
+              </div>
+            </details>
+          </div>`;
+        }).join('');
       }
 
-      // Download .ics Calendar Reminder (3 days before nextDate)
-      function downloadIcs(item) {
+      function renderChart(categoryMap) {
+        const chartEl = document.getElementById('categoryChart');
+        const entries = Object.entries(categoryMap).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+          chartEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">${escapeHtml(t('empty_chart'))}</div>`;
+          return;
+        }
+        const total = entries.reduce((sum, [, val]) => sum + val, 0) || 1;
+        chartEl.innerHTML = entries.map(([cat, val]) => {
+          const pct = Math.min(100, Math.round((val / total) * 100));
+          return `<div class="chart-row">
+            <div class="chart-label-line">
+              <span>${escapeHtml(cat)}</span>
+              <span>${formatMoney(val)} / ${escapeHtml(t('lbl_monthly_short'))} (${pct}%)</span>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function showToast(msg, allowUndo) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMsg');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        msgEl.textContent = msg;
+        undoBtn.style.display = allowUndo ? 'inline-block' : 'none';
+        toast.classList.add('show');
+        clearTimeout(state.undoTimer);
+        state.undoTimer = setTimeout(() => {
+          toast.classList.remove('show');
+          state.undoBackup = null;
+        }, 5000);
+      }
+
+      function resetForm() {
+        document.getElementById('subForm').reset();
+        document.getElementById('editId').value = '';
+        document.getElementById('subCurrency').value = state.baseCurrency;
+        document.getElementById('subAutoRenew').checked = true;
+        document.getElementById('formTitle').textContent = t('form_title');
+        document.getElementById('submitBtn').textContent = t('btn_add');
+        document.getElementById('cancelEditWrap').style.display = 'none';
+      }
+
+      function startEdit(id) {
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+        document.getElementById('editId').value = item.id;
+        document.getElementById('subName').value = item.name;
+        document.getElementById('subAmount').value = item.amount;
+        document.getElementById('subCurrency').value = item.currency;
+        document.getElementById('subCycle').value = item.cycle;
+        document.getElementById('subStatus').value = item.status;
+        document.getElementById('subType').value = item.type || 'personal';
+        document.getElementById('subCategory').value = item.category || 'SaaS';
+        document.getElementById('subPayment').value = item.payment || '';
+        document.getElementById('subTaxNote').value = item.taxNote || '';
+        document.getElementById('subNextDate').value = item.nextDate || '';
+        document.getElementById('subFxRate').value = item.fxRate || 0;
+        document.getElementById('subAutoRenew').checked = Boolean(item.autoRenew);
+        document.getElementById('formMoreDetails').open = true;
+        document.getElementById('formTitle').textContent = t('form_title_edit');
+        document.getElementById('submitBtn').textContent = t('btn_update');
+        document.getElementById('cancelEditWrap').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportIcs(item) {
         if (!item.nextDate) return;
-        const target = new Date(item.nextDate + 'T09:00:00');
-        target.setDate(target.getDate() - 3);
+        const dt = new Date(item.nextDate + 'T09:00:00');
+        dt.setDate(dt.getDate() - 3);
         const pad = n => String(n).padStart(2, '0');
-        const dtStart = `${target.getFullYear()}${pad(target.getMonth() + 1)}${pad(target.getDate())}T090000`;
-        const dtEnd = `${target.getFullYear()}${pad(target.getMonth() + 1)}${pad(target.getDate())}T093000`;
+        const ymd = `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
         const ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//QuickSubAudit//EN',
           'BEGIN:VEVENT',
           `UID:${item.id}@quicksubaudit.local`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          `SUMMARY:Subscription Renewal Reminder: ${item.name}`,
-          `DESCRIPTION:Amount: ${item.amount} ${item.currency} | Renewal Date: ${item.nextDate} | Auto-renew: ${item.autoRenew ? 'ON' : 'OFF'} | Note: ${item.taxNote || ''}`,
+          `DTSTAMP:${ymd}T090000Z`,
+          `DTSTART;VALUE=DATE:${ymd}`,
+          `SUMMARY:Renewal Reminder: ${item.name} (${formatMoney(item.amount, item.currency)})`,
+          `DESCRIPTION:Next renewal date: ${item.nextDate}`,
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `reminder-${item.name.replace(/[^a-zA-Z0-9]/g, '_')}.ics`;
-        a.click();
-        URL.revokeObjectURL(url);
-        triggerExportAdHook('ics_download');
+        downloadFile(ics, `reminder_${item.id}.ics`, 'text/calendar;charset=utf-8');
+        triggerExportAdHook('ics');
       }
 
-      // Form Submit (Add / Edit)
+      function exportCsv() {
+        const headers = ['Name', 'Amount', 'Currency', 'Cycle', 'Status', 'Type', 'Category', 'Payment', 'TaxNote', 'NextDate', 'AutoRenew', 'FxRate'];
+        const esc = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+        const rows = state.items.map(item => [
+          item.name, item.amount, item.currency, item.cycle, item.status,
+          item.type, item.category, item.payment, item.taxNote,
+          item.nextDate, item.autoRenew ? 'ON' : 'OFF', item.fxRate || 0
+        ].map(esc).join(','));
+        const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+        downloadFile(csv, 'subscriptions_audit.csv', 'text/csv;charset=utf-8');
+        triggerExportAdHook('csv');
+      }
+
+      function exportJson() {
+        const json = JSON.stringify(state.items, null, 2);
+        downloadFile(json, 'subscriptions_backup.json', 'application/json');
+        triggerExportAdHook('json');
+      }
+
+      function buildShareText() {
+        return `${t('app_title')}\n${t('kpi_monthly')}: ${document.getElementById('kpiMonthly').textContent}\n${t('kpi_annual')}: ${document.getElementById('kpiAnnual').textContent}\n${window.location.href}`;
+      }
+
+      // Event Bindings
+      document.getElementById('langSelect').addEventListener('change', e => {
+        const val = e.target.value;
+        state.langPref = val;
+        if (val === 'auto') {
+          const browserLang = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+          state.lang = translations[browserLang] ? browserLang : 'en';
+        } else {
+          state.lang = val;
+        }
+        saveSettings();
+        applyTranslations();
+        render();
+      });
+
+      document.getElementById('baseCurrencySelect').addEventListener('change', e => {
+        state.baseCurrency = e.target.value;
+        document.getElementById('subCurrency').value = state.baseCurrency;
+        saveSettings();
+        render();
+      });
+
       document.getElementById('subForm').addEventListener('submit', e => {
         e.preventDefault();
         const editId = document.getElementById('editId').value;
-        const amtRaw = parseFloat(document.getElementById('subAmount').value);
-        const fxRaw = parseFloat(document.getElementById('subFxRate').value);
-        const entry = {
-          id: editId || ('sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        const item = {
+          id: editId || ('item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
           name: document.getElementById('subName').value.trim(),
-          amount: Number.isFinite(amtRaw) && amtRaw >= 0 ? amtRaw : 0,
+          amount: parseFloat(document.getElementById('subAmount').value) || 0,
           currency: document.getElementById('subCurrency').value,
           cycle: document.getElementById('subCycle').value,
           status: document.getElementById('subStatus').value,
@@ -2433,164 +2640,96 @@
           payment: document.getElementById('subPayment').value.trim(),
           taxNote: document.getElementById('subTaxNote').value.trim(),
           nextDate: document.getElementById('subNextDate').value,
-          fxRate: Number.isFinite(fxRaw) && fxRaw > 0 ? fxRaw : 0,
+          fxRate: parseFloat(document.getElementById('subFxRate').value) || 0,
           autoRenew: document.getElementById('subAutoRenew').checked
         };
         if (editId) {
-          const idx = items.findIndex(i => i.id === editId);
-          if (idx !== -1) items[idx] = entry;
-          resetForm();
+          const idx = state.items.findIndex(x => x.id === editId);
+          if (idx >= 0) state.items[idx] = item;
         } else {
-          items.push(entry);
-          document.getElementById('subName').value = '';
-          document.getElementById('subAmount').value = '0';
+          state.items.unshift(item);
         }
-        saveItems();
-        renderAll();
+        saveData();
+        resetForm();
+        render();
       });
-
-      function resetForm() {
-        document.getElementById('editId').value = '';
-        document.getElementById('subForm').reset();
-        document.getElementById('subCurrency').value = settings.baseCurrency;
-        document.getElementById('subAmount').value = '0';
-        document.getElementById('subFxRate').value = '0';
-        document.getElementById('subAutoRenew').checked = true;
-        document.getElementById('formTitle').textContent = t('form_title');
-        document.getElementById('submitBtn').textContent = t('btn_add');
-        document.getElementById('cancelEditWrap').style.display = 'none';
-      }
 
       document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
 
-      // List Delegation (Status, Edit, Delete, .ics)
-      document.getElementById('subList').addEventListener('change', e => {
-        if (e.target.classList.contains('status-select-inline')) {
-          const id = e.target.getAttribute('data-id');
-          const found = items.find(i => i.id === id);
-          if (found) { found.status = e.target.value; saveItems(); renderAll(); }
-        }
-      });
       document.getElementById('subList').addEventListener('click', e => {
-        const btn = e.target.closest('button');
+        const btn = e.target.closest('button[data-action]');
         if (!btn) return;
+        const action = btn.getAttribute('data-action');
         const id = btn.getAttribute('data-id');
-        const found = items.find(i => i.id === id);
-        if (!found) return;
-        if (btn.classList.contains('btn-del')) {
-          lastBackupForUndo = JSON.parse(JSON.stringify(items));
-          items = items.filter(i => i.id !== id);
-          saveItems(); renderAll();
+        if (action === 'edit') {
+          startEdit(id);
+        } else if (action === 'delete') {
+          state.undoBackup = JSON.parse(JSON.stringify(state.items));
+          state.items = state.items.filter(x => x.id !== id);
+          saveData();
+          render();
           showToast(t('msg_deleted'), true);
-        } else if (btn.classList.contains('btn-edit')) {
-          document.getElementById('editId').value = found.id;
-          document.getElementById('subName').value = found.name;
-          document.getElementById('subAmount').value = found.amount;
-          document.getElementById('subCurrency').value = found.currency;
-          document.getElementById('subCycle').value = found.cycle;
-          document.getElementById('subStatus').value = found.status;
-          document.getElementById('subType').value = found.type;
-          document.getElementById('subCategory').value = found.category;
-          document.getElementById('subPayment').value = found.payment || '';
-          document.getElementById('subTaxNote').value = found.taxNote || '';
-          document.getElementById('subNextDate').value = found.nextDate || '';
-          document.getElementById('subFxRate').value = found.fxRate || 0;
-          document.getElementById('subAutoRenew').checked = !!found.autoRenew;
-          document.getElementById('formMoreDetails').open = true;
-          document.getElementById('formTitle').textContent = t('form_title_edit');
-          document.getElementById('submitBtn').textContent = t('btn_update');
-          document.getElementById('cancelEditWrap').style.display = 'block';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (btn.classList.contains('btn-ics')) {
-          downloadIcs(found);
+        } else if (action === 'ics') {
+          const item = state.items.find(x => x.id === id);
+          if (item) exportIcs(item);
         }
       });
 
-      // Undo Handler
+      document.getElementById('subList').addEventListener('change', e => {
+        const sel = e.target.closest('select[data-action="status"]');
+        if (!sel) return;
+        const id = sel.getAttribute('data-id');
+        const item = state.items.find(x => x.id === id);
+        if (item) {
+          item.status = sel.value;
+          saveData();
+          render();
+        }
+      });
+
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        state.items = [...createSampleItems(), ...state.items];
+        saveData();
+        render();
+        showToast(t('msg_sample_loaded'), false);
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (!confirm(t('confirm_clear'))) return;
+        state.undoBackup = JSON.parse(JSON.stringify(state.items));
+        state.items = [];
+        saveData();
+        render();
+        showToast(t('msg_cleared'), true);
+      });
+
       document.getElementById('toastUndoBtn').addEventListener('click', () => {
-        if (lastBackupForUndo) {
-          items = lastBackupForUndo;
-          lastBackupForUndo = null;
-          saveItems(); renderAll();
+        if (state.undoBackup) {
+          state.items = state.undoBackup;
+          state.undoBackup = null;
+          saveData();
+          render();
           document.getElementById('toast').classList.remove('show');
         }
       });
 
-      // Focus select-all & NaN guard on numeric inputs
-      document.querySelectorAll('.num-input').forEach(inp => {
-        inp.addEventListener('focus', () => inp.select());
-        inp.addEventListener('blur', () => {
-          const v = parseFloat(inp.value);
-          if (!Number.isFinite(v) || v < 0) inp.value = '0';
-        });
+      document.getElementById('sortAmountBtn').addEventListener('click', () => {
+        state.sortBy = 'amount';
+        renderList();
       });
 
-      // Sort Buttons
-      document.getElementById('sortAmountBtn').addEventListener('click', () => { currentSort = 'amount_desc'; renderAll(); });
-      document.getElementById('sortDateBtn').addEventListener('click', () => { currentSort = 'date_asc'; renderAll(); });
-
-      // Load Sample Data (3 items)
-      document.getElementById('loadSampleBtn').addEventListener('click', () => {
-        const soon = new Date(); soon.setDate(soon.getDate() + 5);
-        const pad = n => String(n).padStart(2, '0');
-        const dStr = `${soon.getFullYear()}-${pad(soon.getMonth() + 1)}-${pad(soon.getDate())}`;
-        const c = settings.baseCurrency;
-        const m = c === 'JPY' ? 150 : 1;
-        items.push(
-          { id: 'smp_1_' + Date.now(), name: 'Adobe Creative Cloud', amount: 60 * m, currency: c, cycle: 'monthly', status: 'active', type: 'business', category: 'SaaS', payment: 'Business Card', taxNote: 'Tax Deductible', nextDate: dStr, fxRate: 0, autoRenew: true },
-          { id: 'smp_2_' + Date.now(), name: 'Netflix Standard', amount: 15 * m, currency: c, cycle: 'monthly', status: 'cancel_soon', type: 'personal', category: 'Entertainment', payment: 'Visa', taxNote: '', nextDate: dStr, fxRate: 0, autoRenew: true },
-          { id: 'smp_3_' + Date.now(), name: 'Domain & Cloud Backup', amount: 120 * m, currency: c, cycle: 'yearly', status: 'active', type: 'business', category: 'Cloud', payment: 'PayPal', taxNote: 'Annual Renewal', nextDate: '', fxRate: 0, autoRenew: false }
-        );
-        saveItems(); renderAll();
-        showToast(t('msg_sample_loaded'), false);
+      document.getElementById('sortDateBtn').addEventListener('click', () => {
+        state.sortBy = 'date';
+        renderList();
       });
 
-      // Clear All Data with Confirm + Undo
-      document.getElementById('clearAllBtn').addEventListener('click', () => {
-        if (items.length === 0) return;
-        if (!confirm(t('confirm_clear'))) return;
-        lastBackupForUndo = JSON.parse(JSON.stringify(items));
-        items = [];
-        saveItems(); renderAll();
-        showToast(t('msg_cleared'), true);
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importJsonFile').click();
       });
 
-      // Export CSV (UTF-8 with BOM)
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const headers = ['Name', 'Amount', 'Currency', 'Cycle', 'Status', 'Type', 'Category', 'Payment', 'Tax/Note', 'Next Renewal', 'Auto-renew', 'Manual FX Rate', 'Monthly (Base)', 'Annual (Base)'];
-        const rows = items.map(i => {
-          const baseAmt = getConvertedBaseAmount(i);
-          const m = baseAmt !== null && i.cycle !== 'onetime' ? (baseAmt * getCycleMonthlyFactor(i.cycle)).toFixed(2) : '';
-          const a = m !== '' ? (parseFloat(m) * 12).toFixed(2) : '';
-          return [i.name, i.amount, i.currency, i.cycle, i.status, i.type, i.category, i.payment, i.taxNote, i.nextDate, i.autoRenew ? 'ON' : 'OFF', i.fxRate || '', m, a]
-            .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
-        });
-        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `subscription-audit-${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        triggerExportAdHook('csv_export');
-      });
-
-      // Export JSON Backup
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const payload = JSON.stringify({ app: 'QuickSubAudit', version: '2.1', baseCurrency: settings.baseCurrency, items }, null, 2);
-        const blob = new Blob([payload], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `subscription-audit-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        triggerExportAdHook('json_export');
-      });
-
-      // Import JSON (Merge or Replace)
-      document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('importJsonFile').click());
       document.getElementById('importJsonFile').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
@@ -2598,61 +2737,56 @@
         reader.onload = ev => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-            if (!arr) throw new Error('Invalid format');
+            if (!Array.isArray(parsed)) throw new Error('Not array');
             const merge = confirm(t('confirm_import_mode'));
-            if (merge) items = items.concat(arr);
-            else items = arr;
-            saveItems(); renderAll();
+            state.items = merge ? [...parsed, ...state.items] : parsed;
+            saveData();
+            render();
             showToast(t('msg_imported'), false);
           } catch (err) {
-            alert(t('msg_invalid_json'));
+            showToast(t('msg_invalid_json'), false);
           }
+          e.target.value = '';
         };
         reader.readAsText(file);
-        e.target.value = '';
       });
 
-      // Print / PDF
       document.getElementById('printBtn').addEventListener('click', () => {
-        triggerExportAdHook('print_pdf');
+        triggerExportAdHook('print');
         window.print();
       });
 
-      // Copy Summary
       document.getElementById('copyResultBtn').addEventListener('click', () => {
-        const text = `${t('app_title')}\n${t('kpi_monthly')}: ${document.getElementById('kpiMonthly').textContent}\n${t('kpi_annual')}: ${document.getElementById('kpiAnnual').textContent}\n${t('kpi_cancel_impact')}: ${document.getElementById('kpiCancelAnnual').textContent}\n${t('kpi_saved_year')}: ${document.getElementById('kpiSavedYear').textContent}\n${location.href}`;
-        navigator.clipboard?.writeText(text).then(() => showToast(t('msg_copied'), false));
-        triggerExportAdHook('copy_result');
+        const text = buildShareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(t('msg_copied'), false));
+        } else {
+          showToast(t('msg_copied'), false);
+        }
       });
 
-      // Share Tool (Web Share API + Clipboard Fallback)
-      function shareTool() {
-        const data = { title: t('app_title'), text: t('privacy_badge'), url: location.href };
+      function handleShare() {
+        const text = buildShareText();
         if (navigator.share) {
-          navigator.share(data).catch(() => {});
-        } else {
-          navigator.clipboard?.writeText(location.href).then(() => showToast(t('msg_shared'), false));
+          navigator.share({ title: t('app_title'), text: text, url: window.location.href }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(t('msg_shared'), false));
         }
       }
-      document.getElementById('shareHeaderBtn').addEventListener('click', shareTool);
-      document.getElementById('shareResultBtn').addEventListener('click', shareTool);
 
-      // Language & Currency Selectors
-      document.getElementById('langSelect').addEventListener('change', e => updateLanguage(e.target.value));
-      document.getElementById('baseCurrencySelect').addEventListener('change', e => {
-        settings.baseCurrency = e.target.value;
-        safeSave(SETTINGS_KEY, settings);
-        renderAll();
-      });
+      document.getElementById('shareResultBtn').addEventListener('click', handleShare);
+      document.getElementById('shareHeaderBtn').addEventListener('click', handleShare);
 
-      // Boot
-      items = safeLoad(STORAGE_KEY, []);
-      settings = Object.assign(settings, safeLoad(SETTINGS_KEY, {}));
-      document.getElementById('langSelect').value = settings.lang;
-      document.getElementById('baseCurrencySelect').value = settings.baseCurrency;
-      document.getElementById('subCurrency').value = settings.baseCurrency;
-      updateLanguage(settings.lang);
+      // Init
+      state.lang = detectInitialLang();
+      state.baseCurrency = detectInitialCurrency();
+      document.getElementById('langSelect').value = state.langPref;
+      document.getElementById('baseCurrencySelect').value = state.baseCurrency;
+      document.getElementById('subCurrency').value = state.baseCurrency;
+
+      loadData();
+      applyTranslations();
+      render();
     })();
   </script>
 </body>
